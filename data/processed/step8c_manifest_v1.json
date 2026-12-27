@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "source_8b_sha256": "20ff05deee187abecf927bdc0af817e5227e8b5e0ae08b63b57193e696e5c02d",
+  "geojson_sha256": "7e5a9cb83d899eaee304408a2948312eadf67426c894bd973d627222809f68f9",
+  "spark": {
+    "master": "local[2]",
+    "driver_memory": "2g",
+    "shuffle_partitions": 4,
+    "session_timezone": "UTC",
+    "timestamp_type": "TIMESTAMP_NTZ"
+  },
+  "baseline_features": [
+    "PULocationID_str",
+    "Borough",
+    "service_zone",
+    "area_km2",
+    "hour_num",
+    "dow_num",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "is_weekend_num",
+    "lag_1h",
+    "lag_2h",
+    "lag_24h",
+    "lag_168h",
+    "rolling_mean_3h",
+    "rolling_mean_24h",
+    "zone_cum_mean"
+  ],
+  "candidate_additions": [
+    "month",
+    "season"
+  ],
+  "months": {
+    "2026-01": {
+      "source_clean_sha256": [
+        "ed71397a831fafcf84451c3d0e5444514c2673dc9bf199100a9c427128fe903f",
+        "5c80f22687738e077626c555530363032dea0d4569fff3e573fcbee4104f43a8"
+      ],
+      "grid_metrics": {
+        "rows": 195672,
+        "zones": 263,
+        "hours": 744,
+        "pickups": 3718951,
+        "zero_demand": 73331,
+        "null_geo": 0,
+        "keys": 195672
+      },
+      "feature_metrics": {
+        "rows": 195672,
+        "warmup": 44184,
+        "null_lag_1h": 263,
+        "null_lag_2h": 526,
+        "null_lag_24h": 6312,
+        "null_lag_168h": 44184,
+        "null_rolling_mean_3h": 263,
+        "null_rolling_mean_24h": 263,
+        "null_zone_cum_mean": 263,
+        "ml_rows": 151488,
+        "ml_feature_nulls": {
+          "PULocationID_str": 0,
+          "Borough": 0,
+          "service_zone": 0,
+          "area_km2": 0,
+          "hour_num": 0,
+          "dow_num": 0,
+          "hour_sin": 0,
+          "hour_cos": 0,
+          "dow_sin": 0,
+          "dow_cos": 0,
+          "is_weekend_num": 0,
+          "lag_1h": 0,
+          "lag_2h": 0,
+          "lag_24h": 0,
+          "lag_168h": 0,
+          "rolling_mean_3h": 0,
+          "rolling_mean_24h": 0,
+          "zone_cum_mean": 0
+        }
+      },
+      "grid_output": {
+        "rows": 195672,
+        "bytes": 256581,
+        "schema": "PULocationID: int64\npickup_hour: timestamp[us] not null\nBorough: string\nZone: string\nservice_zone: string\narea_km2: double\nis_active_zone: bool not null\npickup_count: int64 not null\npickup_date: date32[day]\nhour: int32 not null\nday_of_week: int32\nis_weekend: bool\ncivil_hour_id: string not null\n-- schema metadata --\norg.apache.spark.version: '4.2.1'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 892",
+        "parts": [
+          {
+            "name": "part-00000-4973bfbc-5072-454d-ac59-d68cd6e07f2b-c000.snappy.parquet",
+            "bytes": 118453,
+            "sha256": "419806885264aadff2bdf2d5f85c8891ab89c09db1c5b0b42c5793e7c54375d9"
+          },
+          {
+            "name": "part-00001-4973bfbc-5072-454d-ac59-d68cd6e07f2b-c000.snappy.parquet",
+            "bytes": 138128,
+            "sha256": "f1188c1d0f5d30618ca50d842f30c369b007700049132c879c5891608e389f87"
+          }
+        ]
+      },
+      "ml_output": {
+        "rows": 151488,
+        "bytes": 2386828,
+        "schema": "PULocationID: int64\nPULocationID_str: string\nBorough: string\nservice_zone: string\narea_km2: double\npickup_hour: timestamp[us]\npickup_date: date32[day]\ncivil_hour_id: string\nseason: string not null\nhour: int32\nday_of_week: int32\nis_weekend: bool\nhour_num: double\ndow_num: double\nhour_sin: double\nhour_cos: double\ndow_sin: double\ndow_cos: double\nis_weekend_num: double\nlag_1h: double\nlag_2h: double\nlag_24h: double\nlag_168h: double\nrolling_mean_3h: double\nrolling_mean_24h: double\nzone_cum_mean: double\npickup_count: int64\nlabel: double\n-- schema metadata --\norg.apache.spark.version: '4.2.1'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 1896",
+        "parts": [
+          {
+            "name": "part-00000-f1ac80a5-eca0-4eac-a7a0-efe9f9053797-c000.snappy.parquet",
+            "bytes": 1801890,
+            "sha256": "ac6f494277f78375e246003c1d7872cebe04ff362e65ab50c7ab6d8aa98e8fc2"
+          },
+          {
+            "name": "part-00001-f1ac80a5-eca0-4eac-a7a0-efe9f9053797-c000.snappy.parquet",
+            "bytes": 584938,
+            "sha256": "e7ca911713806fdaa2f335f432dd462df4e6cd67e4e1f592882584713858cf16"
+          }
+        ]
+      },
+      "historic_october_differences": null,
+      "elapsed_seconds": 49.59,
+      "completed_at_utc": "2026-12-18T14:45:08.267300+00:00"
+    },
+    "2026-04": {
+      "source_clean_sha256": [
+        "a1ef3853d28f2e4135c49adacd349d85e827232ba12638e30b46893a1c255f98",
+        "3d5a7640a770fe98b5cad37c21f149f10bc81a8445ed95d0d455a7be9e656afc"
+      ],
+      "grid_metrics": {
+        "rows": 189360,
+        "zones": 263,
+        "hours": 720,
+        "pickups": 3825196,
+        "zero_demand": 74042,
+        "null_geo": 0,
+        "keys": 189360
+      },
+      "feature_metrics": {
+        "rows": 189360,
+        "warmup": 44184,
+        "null_lag_1h": 263,
+        "null_lag_2h": 526,
+        "null_lag_24h": 6312,
+        "null_lag_168h": 44184,
+        "null_rolling_mean_3h": 263,
+        "null_rolling_mean_24h": 263,
+        "null_zone_cum_mean": 263,
+        "ml_rows": 145176,
+        "ml_feature_nulls": {
+          "PULocationID_str": 0,
+          "Borough": 0,
+          "service_zone": 0,
+          "area_km2": 0,
+          "hour_num": 0,
+          "dow_num": 0,
+          "hour_sin": 0,
+          "hour_cos": 0,
+          "dow_sin": 0,
+          "dow_cos": 0,
+          "is_weekend_num": 0,
+          "lag_1h": 0,
+          "lag_2h": 0,
+          "lag_24h": 0,
+          "lag_168h": 0,
+          "rolling_mean_3h": 0,
+          "rolling_mean_24h": 0,
+          "zone_cum_mean": 0
+        }
+      },
+      "grid_output": {
+        "rows": 189360,
+        "bytes": 245821,
+        "schema": "PULocationID: int64\npickup_hour: timestamp[us] not null\nBorough: string\nZone: string\nservice_zone: string\narea_km2: double\nis_active_zone: bool not null\npickup_count: int64 not null\npickup_date: date32[day]\nhour: int32 not null\nday_of_week: int32\nis_weekend: bool\ncivil_hour_id: string not null\n-- schema metadata --\norg.apache.spark.version: '4.2.1'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 892",
+        "parts": [
+          {
+            "name": "part-00000-6d745beb-a2a0-401d-b31f-dd9bc1cbbda5-c000.snappy.parquet",
+            "bytes": 115161,
+            "sha256": "f0afd5f0a611c4868534bb9de1cfd57a3a98c34c99e3d9d49eabda487dc737e3"
+          },
+          {
+            "name": "part-00001-6d745beb-a2a0-401d-b31f-dd9bc1cbbda5-c000.snappy.parquet",
+            "bytes": 130660,
+            "sha256": "a6ec20f42d95cfbfbb8f7015c9032afe9f9ef0403dbced9caf7868251791e0a6"
+          }
+        ]
+      },
+      "ml_output": {
+        "rows": 145176,
+        "bytes": 2279918,
+        "schema": "PULocationID: int64\nPULocationID_str: string\nBorough: string\nservice_zone: string\narea_km2: double\npickup_hour: timestamp[us]\npickup_date: date32[day]\ncivil_hour_id: string\nseason: string not null\nhour: int32\nday_of_week: int32\nis_weekend: bool\nhour_num: double\ndow_num: double\nhour_sin: double\nhour_cos: double\ndow_sin: double\ndow_cos: double\nis_weekend_num: double\nlag_1h: double\nlag_2h: double\nlag_24h: double\nlag_168h: double\nrolling_mean_3h: double\nrolling_mean_24h: double\nzone_cum_mean: double\npickup_count: int64\nlabel: double\n-- schema metadata --\norg.apache.spark.version: '4.2.1'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 1896",
+        "parts": [
+          {
+            "name": "part-00000-5bdbfe94-2c45-42b3-935a-a18377333ffa-c000.snappy.parquet",
+            "bytes": 1726596,
+            "sha256": "3c0ae24eef8eddc119c285326d3738fb76f4e2c5eec589aec085ae5e10b6d50b"
+          },
+          {
+            "name": "part-00001-5bdbfe94-2c45-42b3-935a-a18377333ffa-c000.snappy.parquet",
+            "bytes": 553322,
+            "sha256": "93a13884b2622d3702be9edd5ee7c2869217a874752276ed7a773fdb7b2f568f"
+          }
+        ]
+      },
+      "historic_october_differences": null,
+      "elapsed_seconds": 16.52,
+      "completed_at_utc": "2026-12-18T14:45:24.779481+00:00"
+    },
+    "2026-07": {
+      "source_clean_sha256": [
+        "306a14dbd4cf77bc6326c014e648fb7afd83d47407794d9a72f31aad9d7d0bca",
+        "f20dd8cca49ffa13c7329eca5dfbfe4ee7f3848295db2c3ff6cc1e675728cd5d"
+      ],
+      "grid_metrics": {
+        "rows": 195672,
+        "zones": 263,
+        "hours": 744,
+        "pickups": 3523862,
+        "zero_demand": 96529,
+        "null_geo": 0,
+        "keys": 195672
+      },
+      "feature_metrics": {
+        "rows": 195672,
+        "warmup": 44184,
+        "null_lag_1h": 263,
+        "null_lag_2h": 526,
+        "null_lag_24h": 6312,
+        "null_lag_168h": 44184,
+        "null_rolling_mean_3h": 263,
+        "null_rolling_mean_24h": 263,
+        "null_zone_cum_mean": 263,
+        "ml_rows": 151488,
+        "ml_feature_nulls": {
+          "PULocationID_str": 0,
+          "Borough": 0,
+          "service_zone": 0,
+          "area_km2": 0,
+          "hour_num": 0,
+          "dow_num": 0,
+          "hour_sin": 0,
+          "hour_cos": 0,
+          "dow_sin": 0,
+          "dow_cos": 0,
+          "is_weekend_num": 0,
+          "lag_1h": 0,
+          "lag_2h": 0,
+          "lag_24h": 0,
+          "lag_168h": 0,
+          "rolling_mean_3h": 0,
+          "rolling_mean_24h": 0,
+          "zone_cum_mean": 0
+        }
+      },
+      "grid_output": {
+        "rows": 195672,
+        "bytes": 236130,
+        "schema": "PULocationID: int64\npickup_hour: timestamp[us] not null\nBorough: string\nZone: string\nservice_zone: string\narea_km2: double\nis_active_zone: bool not null\npickup_count: int64 not null\npickup_date: date32[day]\nhour: int32 not null\nday_of_week: int32\nis_weekend: bool\ncivil_hour_id: string not null\n-- schema metadata --\norg.apache.spark.version: '4.2.1'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 892",
+        "parts": [
+          {
+            "name": "part-00000-432b1959-b6e7-4f2b-849b-ec4a7248b6fb-c000.snappy.parquet",
+            "bytes": 109420,
+            "sha256": "b806822e81d59649142672ecc6ad3bedf6cadadb11af32e38950a6fbb5058bf9"
+          },
+          {
+            "name": "part-00001-432b1959-b6e7-4f2b-849b-ec4a7248b6fb-c000.snappy.parquet",
+            "bytes": 126710,
+            "sha256": "e96313f964da624659a9e6e34a4ed2fe52819ef5a3d8da4a78cbb61ff21d69a6"
+          }
+        ]
+      },
+      "ml_output": {
+        "rows": 151488,
+        "bytes": 2233125,
+        "schema": "PULocationID: int64\nPULocationID_str: string\nBorough: string\nservice_zone: string\narea_km2: double\npickup_hour: timestamp[us]\npickup_date: date32[day]\ncivil_hour_id: string\nseason: string not null\nhour: int32\nday_of_week: int32\nis_weekend: bool\nhour_num: double\ndow_num: double\nhour_sin: double\nhour_cos: double\ndow_sin: double\ndow_cos: double\nis_weekend_num: double\nlag_1h: double\nlag_2h: double\nlag_24h: double\nlag_168h: double\nrolling_mean_3h: double\nrolling_mean_24h: double\nzone_cum_mean: double\npickup_count: int64\nlabel: double\n-- schema metadata --\norg.apache.spark.version: '4.2.1'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 1896",
+        "parts": [
+          {
+            "name": "part-00000-74f31df1-0c0b-4fc6-8488-84119028dd9e-c000.snappy.parquet",
+            "bytes": 1689147,
+            "sha256": "49d8beb6aed46f9d3197053690788d4cb1c3accd8f1cf5abbaf27967b9d11c68"
+          },
+          {
+            "name": "part-00001-74f31df1-0c0b-4fc6-8488-84119028dd9e-c000.snappy.parquet",
+            "bytes": 543978,
+            "sha256": "182cf10de6c6468c49c44fa37fe33a15702165644cb7b0567780029d8573aaf8"
+          }
+        ]
+      },
+      "historic_october_differences": null,
+      "elapsed_seconds": 15.36,
+      "completed_at_utc": "2026-12-18T14:45:40.141801+00:00"
+    },
+    "2026-10": {
+      "source_clean_sha256": [
+        "b1cd4e474c75e5cf3909d567c5308e24aa885050851420ce248865e1bf4ddf6d",
+        "69ba6f9feb6bd171783ab6b2bf0b0e0a62d0078f98c4cd3ff31af375c1f645a2"
+      ],
+      "grid_metrics": {
+        "rows": 195672,
+        "zones": 263,
+        "hours": 744,
+        "pickups": 4359650,
+        "zero_demand": 88746,
+        "null_geo": 0,
+        "keys": 195672
+      },
+      "feature_metrics": {
+        "rows": 195672,
+        "warmup": 44184,
+        "null_lag_1h": 263,
+        "null_lag_2h": 526,
+        "null_lag_24h": 6312,
+        "null_lag_168h": 44184,
+        "null_rolling_mean_3h": 263,
+        "null_rolling_mean_24h": 263,
+        "null_zone_cum_mean": 263,
+        "ml_rows": 151488,
+        "ml_feature_nulls": {
+          "PULocationID_str": 0,
+          "Borough": 0,
+          "service_zone": 0,
+          "area_km2": 0,
+          "hour_num": 0,
+          "dow_num": 0,
+          "hour_sin": 0,
+          "hour_cos": 0,
+          "dow_sin": 0,
+          "dow_cos": 0,
+          "is_weekend_num": 0,
+          "lag_1h": 0,
+          "lag_2h": 0,
+          "lag_24h": 0,
+          "lag_168h": 0,
+          "rolling_mean_3h": 0,
+          "rolling_mean_24h": 0,
+          "zone_cum_mean": 0
+        }
+      },
+      "grid_output": {
+        "rows": 195672,
+        "bytes": 248227,
+        "schema": "PULocationID: int64\npickup_hour: timestamp[us] not null\nBorough: string\nZone: string\nservice_zone: string\narea_km2: double\nis_active_zone: bool not null\npickup_count: int64 not null\npickup_date: date32[day]\nhour: int32 not null\nday_of_week: int32\nis_weekend: bool\ncivil_hour_id: string not null\n-- schema metadata --\norg.apache.spark.version: '4.2.1'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 892",
+        "parts": [
+          {
+            "name": "part-00000-c79e9f72-c455-4398-b998-a883f6c21db1-c000.snappy.parquet",
+            "bytes": 115462,
+            "sha256": "7a9ecdcbfbc572a01afda662993827d1a9928fbf32b9a16996ee07d5244021df"
+          },
+          {
+            "name": "part-00001-c79e9f72-c455-4398-b998-a883f6c21db1-c000.snappy.parquet",
+            "bytes": 132765,
+            "sha256": "257c6f7d9043efc0b353cf06ec381d8e9966b0c32e204ee47ecedba7a0196dd8"
+          }
+        ]
+      },
+      "ml_output": {
+        "rows": 151488,
+        "bytes": 2322067,
+        "schema": "PULocationID: int64\nPULocationID_str: string\nBorough: string\nservice_zone: string\narea_km2: double\npickup_hour: timestamp[us]\npickup_date: date32[day]\ncivil_hour_id: string\nseason: string not null\nhour: int32\nday_of_week: int32\nis_weekend: bool\nhour_num: double\ndow_num: double\nhour_sin: double\nhour_cos: double\ndow_sin: double\ndow_cos: double\nis_weekend_num: double\nlag_1h: double\nlag_2h: double\nlag_24h: double\nlag_168h: double\nrolling_mean_3h: double\nrolling_mean_24h: double\nzone_cum_mean: double\npickup_count: int64\nlabel: double\n-- schema metadata --\norg.apache.spark.version: '4.2.1'\norg.apache.spark.sql.parquet.row.metadata: '{\"type\":\"struct\",\"fields\":[{\"' + 1896",
+        "parts": [
+          {
+            "name": "part-00000-889c0105-2a20-4598-8375-b873c3d8df9e-c000.snappy.parquet",
+            "bytes": 1757582,
+            "sha256": "2535257cac1cfeeababb562d205fcc0a60e34347805f79a4bf7de2116a2a109f"
+          },
+          {
+            "name": "part-00001-889c0105-2a20-4598-8375-b873c3d8df9e-c000.snappy.parquet",
+            "bytes": 564485,
+            "sha256": "dc7c8d21838fef9162fa36543cd4ed52dfced4a33cd5ca16f8837db2b1024101"
+          }
+        ]
+      },
+      "historic_october_differences": 0,
+      "elapsed_seconds": 17.25,
+      "completed_at_utc": "2026-12-18T14:45:57.394469+00:00"
+    }
+  }
+}

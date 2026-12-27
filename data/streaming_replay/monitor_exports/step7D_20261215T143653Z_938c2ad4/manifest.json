@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source_run": "data\\streaming_replay\\structured_streaming\\20261215T142534Z-fa0b6c82",
+  "source_replay": "C:\\Users\\Mahdi\\Desktop\\ProjetSparkIADATA\\data\\streaming_replay\\step7C_oct01_full_20261215T142354Z_ecdcd123",
+  "generated_utc": "2026-12-15T14:36:54.070394+00:00",
+  "status": "verified",
+  "files": {
+    "audit.json": {
+      "bytes": 700,
+      "sha256": "31058dceaa88acd616970370f0fd301ce27b22cd91493c14a27aaf7229cd2aff"
+    },
+    "monitor.json": {
+      "bytes": 20029,
+      "sha256": "f43b10e6121fdc60a7b62e5cde2d03ff5d88b87ae173e54eaeda655dd099c442"
+    },
+    "frames.json": {
+      "bytes": 5781953,
+      "sha256": "3c6ecc99f969ab30af8cd333e6406dea8c7885ea6d841daf099191b1a0072a6f"
+    }
+  }
+}

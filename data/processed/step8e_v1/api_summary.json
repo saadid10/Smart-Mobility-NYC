@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "model": "jan_apr_LR",
+  "forecast_protocol": "rolling_one_step_ahead",
+  "timezone": "America/New_York",
+  "selected_pipeline": "data/processed/step8d_colab_v1/pipelines/jan_apr_LR/PipelineModel",
+  "prediction_field": "prediction_clipped",
+  "raw_field": "prediction",
+  "target": "label",
+  "test_predictions": "data/processed/step8e_v1/predictions/jan_apr_LR/test",
+  "metrics": {
+    "raw": {
+      "mae": 3.88011896128,
+      "rmse": 10.095710786566,
+      "r2": 0.962580154683,
+      "bias": 0.550654699088
+    },
+    "clipped": {
+      "mae": 3.762316314412,
+      "rmse": 10.082429664014,
+      "r2": 0.962678543131,
+      "bias": 0.668457345956
+    }
+  }
+}

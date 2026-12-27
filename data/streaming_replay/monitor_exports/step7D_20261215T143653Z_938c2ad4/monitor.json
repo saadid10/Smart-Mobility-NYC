@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "dataset_kind": "historical_streaming_result_animation",
+  "simulation_notice": "Simulation de l'arrivée progressive de trajets historiques ; aucun flux taxi NYC en temps réel.",
+  "run_id": "20261215T142534Z-fa0b6c82",
+  "run_status": "final",
+  "historical_period": {
+    "start_local": "2026-10-01T00:00:00",
+    "end_exclusive_local": "2026-10-02T00:00:00",
+    "time_convention": "heure civile métier NYC, timestamp_ntz ; pas de conversion UTC validée"
+  },
+  "processing_period_utc": {
+    "started": "2026-12-15T14:25:34.977250+00:00",
+    "finished": "2026-12-15T14:29:30.127524+00:00"
+  },
+  "checkpoint": {
+    "status": "24 commits et 24 offsets cohérents",
+    "controlled_pause_after_files": 12,
+    "resume_from_batch_id": 12,
+    "failure_recovery_tested": false
+  },
+  "kpis": {
+    "events": 145831,
+    "eligible_pickups": 145634,
+    "excluded_special_events": 197,
+    "micro_batches": 24,
+    "observed_trigger_throughput_events_s": 1410.031
+  },
+  "batches": [
+    {
+      "batch_id": 0,
+      "file": "batch-001.parquet",
+      "historical_hour": 0,
+      "arrival_utc": "2026-12-15T14:26:04.374055+00:00",
+      "committed_utc": "2026-12-15T14:26:16.240665+00:00",
+      "events": 3313,
+      "eligible": 3309,
+      "excluded": 4,
+      "cumulative_events": 3313,
+      "cumulative_eligible": 3309,
+      "cumulative_excluded": 4,
+      "trigger_duration_ms": 12412,
+      "observed_throughput_events_s": 266.919,
+      "observed_memory_mb": {
+        "python_rss_mb": 103.02,
+        "spark_children_rss_mb": 619.07
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 1,
+      "file": "batch-002.parquet",
+      "historical_hour": 1,
+      "arrival_utc": "2026-12-15T14:26:16.924694+00:00",
+      "committed_utc": "2026-12-15T14:26:21.577925+00:00",
+      "events": 1563,
+      "eligible": 1553,
+      "excluded": 10,
+      "cumulative_events": 4876,
+      "cumulative_eligible": 4862,
+      "cumulative_excluded": 14,
+      "trigger_duration_ms": 4025,
+      "observed_throughput_events_s": 388.323,
+      "observed_memory_mb": {
+        "python_rss_mb": 100.93,
+        "spark_children_rss_mb": 663.06
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 2,
+      "file": "batch-003.parquet",
+      "historical_hour": 2,
+      "arrival_utc": "2026-12-15T14:26:22.084143+00:00",
+      "committed_utc": "2026-12-15T14:26:27.315999+00:00",
+      "events": 827,
+      "eligible": 826,
+      "excluded": 1,
+      "cumulative_events": 5703,
+      "cumulative_eligible": 5688,
+      "cumulative_excluded": 15,
+      "trigger_duration_ms": 3781,
+      "observed_throughput_events_s": 218.725,
+      "observed_memory_mb": {
+        "python_rss_mb": 101.43,
+        "spark_children_rss_mb": 630.53
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 3,
+      "file": "batch-004.parquet",
+      "historical_hour": 3,
+      "arrival_utc": "2026-12-15T14:26:27.840598+00:00",
+      "committed_utc": "2026-12-15T14:26:31.246831+00:00",
+      "events": 556,
+      "eligible": 553,
+      "excluded": 3,
+      "cumulative_events": 6259,
+      "cumulative_eligible": 6241,
+      "cumulative_excluded": 18,
+      "trigger_duration_ms": 3752,
+      "observed_throughput_events_s": 148.188,
+      "observed_memory_mb": {
+        "python_rss_mb": 101.56,
+        "spark_children_rss_mb": 686.15
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 4,
+      "file": "batch-005.parquet",
+      "historical_hour": 4,
+      "arrival_utc": "2026-12-15T14:26:31.819940+00:00",
+      "committed_utc": "2026-12-15T14:26:35.154359+00:00",
+      "events": 643,
+      "eligible": 641,
+      "excluded": 2,
+      "cumulative_events": 6902,
+      "cumulative_eligible": 6882,
+      "cumulative_excluded": 20,
+      "trigger_duration_ms": 3586,
+      "observed_throughput_events_s": 179.308,
+      "observed_memory_mb": {
+        "python_rss_mb": 101.75,
+        "spark_children_rss_mb": 716.34
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 5,
+      "file": "batch-006.parquet",
+      "historical_hour": 5,
+      "arrival_utc": "2026-12-15T14:26:35.660275+00:00",
+      "committed_utc": "2026-12-15T14:26:39.075718+00:00",
+      "events": 1298,
+      "eligible": 1296,
+      "excluded": 2,
+      "cumulative_events": 8200,
+      "cumulative_eligible": 8178,
+      "cumulative_excluded": 22,
+      "trigger_duration_ms": 3509,
+      "observed_throughput_events_s": 369.906,
+      "observed_memory_mb": {
+        "python_rss_mb": 101.96,
+        "spark_children_rss_mb": 638.41
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 6,
+      "file": "batch-007.parquet",
+      "historical_hour": 6,
+      "arrival_utc": "2026-12-15T14:26:39.575329+00:00",
+      "committed_utc": "2026-12-15T14:26:43.109641+00:00",
+      "events": 2820,
+      "eligible": 2819,
+      "excluded": 1,
+      "cumulative_events": 11020,
+      "cumulative_eligible": 10997,
+      "cumulative_excluded": 23,
+      "trigger_duration_ms": 3547,
+      "observed_throughput_events_s": 795.038,
+      "observed_memory_mb": {
+        "python_rss_mb": 102.38,
+        "spark_children_rss_mb": 668.47
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 7,
+      "file": "batch-008.parquet",
+      "historical_hour": 7,
+      "arrival_utc": "2026-12-15T14:26:43.615458+00:00",
+      "committed_utc": "2026-12-15T14:26:47.086859+00:00",
+      "events": 5397,
+      "eligible": 5387,
+      "excluded": 10,
+      "cumulative_events": 16417,
+      "cumulative_eligible": 16384,
+      "cumulative_excluded": 33,
+      "trigger_duration_ms": 3540,
+      "observed_throughput_events_s": 1524.576,
+      "observed_memory_mb": {
+        "python_rss_mb": 103.5,
+        "spark_children_rss_mb": 700.84
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 8,
+      "file": "batch-009.parquet",
+      "historical_hour": 8,
+      "arrival_utc": "2026-12-15T14:26:47.606331+00:00",
+      "committed_utc": "2026-12-15T14:26:51.058486+00:00",
+      "events": 6960,
+      "eligible": 6952,
+      "excluded": 8,
+      "cumulative_events": 23377,
+      "cumulative_eligible": 23336,
+      "cumulative_excluded": 41,
+      "trigger_duration_ms": 3551,
+      "observed_throughput_events_s": 1960.011,
+      "observed_memory_mb": {
+        "python_rss_mb": 104.98,
+        "spark_children_rss_mb": 725.69
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 9,
+      "file": "batch-010.parquet",
+      "historical_hour": 9,
+      "arrival_utc": "2026-12-15T14:26:51.630677+00:00",
+      "committed_utc": "2026-12-15T14:26:55.173219+00:00",
+      "events": 6882,
+      "eligible": 6875,
+      "excluded": 7,
+      "cumulative_events": 30259,
+      "cumulative_eligible": 30211,
+      "cumulative_excluded": 48,
+      "trigger_duration_ms": 3800,
+      "observed_throughput_events_s": 1811.053,
+      "observed_memory_mb": {
+        "python_rss_mb": 78.66,
+        "spark_children_rss_mb": 724.36
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 10,
+      "file": "batch-011.parquet",
+      "historical_hour": 10,
+      "arrival_utc": "2026-12-15T14:26:55.893326+00:00",
+      "committed_utc": "2026-12-15T14:26:59.320650+00:00",
+      "events": 5921,
+      "eligible": 5915,
+      "excluded": 6,
+      "cumulative_events": 36180,
+      "cumulative_eligible": 36126,
+      "cumulative_excluded": 54,
+      "trigger_duration_ms": 3829,
+      "observed_throughput_events_s": 1546.357,
+      "observed_memory_mb": {
+        "python_rss_mb": 79.49,
+        "spark_children_rss_mb": 713.05
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 11,
+      "file": "batch-012.parquet",
+      "historical_hour": 11,
+      "arrival_utc": "2026-12-15T14:26:59.915706+00:00",
+      "committed_utc": "2026-12-15T14:27:03.157418+00:00",
+      "events": 6170,
+      "eligible": 6163,
+      "excluded": 7,
+      "cumulative_events": 42350,
+      "cumulative_eligible": 42289,
+      "cumulative_excluded": 61,
+      "trigger_duration_ms": 3605,
+      "observed_throughput_events_s": 1711.512,
+      "observed_memory_mb": {
+        "python_rss_mb": 80.25,
+        "spark_children_rss_mb": 677.79
+      },
+      "phase": "before_controlled_stop"
+    },
+    {
+      "batch_id": 12,
+      "file": "batch-013.parquet",
+      "historical_hour": 12,
+      "arrival_utc": "2026-12-15T14:28:28.112300+00:00",
+      "committed_utc": "2026-12-15T14:28:40.771653+00:00",
+      "events": 6134,
+      "eligible": 6128,
+      "excluded": 6,
+      "cumulative_events": 48484,
+      "cumulative_eligible": 48417,
+      "cumulative_excluded": 67,
+      "trigger_duration_ms": 11335,
+      "observed_throughput_events_s": 541.156,
+      "observed_memory_mb": {
+        "python_rss_mb": 103.4,
+        "spark_children_rss_mb": 662.35
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 13,
+      "file": "batch-014.parquet",
+      "historical_hour": 13,
+      "arrival_utc": "2026-12-15T14:28:41.486471+00:00",
+      "committed_utc": "2026-12-15T14:28:45.788297+00:00",
+      "events": 6475,
+      "eligible": 6462,
+      "excluded": 13,
+      "cumulative_events": 54959,
+      "cumulative_eligible": 54879,
+      "cumulative_excluded": 80,
+      "trigger_duration_ms": 4221,
+      "observed_throughput_events_s": 1533.997,
+      "observed_memory_mb": {
+        "python_rss_mb": 105.01,
+        "spark_children_rss_mb": 684.94
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 14,
+      "file": "batch-015.parquet",
+      "historical_hour": 14,
+      "arrival_utc": "2026-12-15T14:28:46.310289+00:00",
+      "committed_utc": "2026-12-15T14:28:51.504402+00:00",
+      "events": 7442,
+      "eligible": 7430,
+      "excluded": 12,
+      "cumulative_events": 62401,
+      "cumulative_eligible": 62309,
+      "cumulative_excluded": 92,
+      "trigger_duration_ms": 3952,
+      "observed_throughput_events_s": 1883.097,
+      "observed_memory_mb": {
+        "python_rss_mb": 66.18,
+        "spark_children_rss_mb": 592.36
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 15,
+      "file": "batch-016.parquet",
+      "historical_hour": 15,
+      "arrival_utc": "2026-12-15T14:28:52.020176+00:00",
+      "committed_utc": "2026-12-15T14:28:57.158665+00:00",
+      "events": 8119,
+      "eligible": 8099,
+      "excluded": 20,
+      "cumulative_events": 70520,
+      "cumulative_eligible": 70408,
+      "cumulative_excluded": 112,
+      "trigger_duration_ms": 3615,
+      "observed_throughput_events_s": 2245.92,
+      "observed_memory_mb": {
+        "python_rss_mb": 67.75,
+        "spark_children_rss_mb": 661.33
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 16,
+      "file": "batch-017.parquet",
+      "historical_hour": 16,
+      "arrival_utc": "2026-12-15T14:28:57.684610+00:00",
+      "committed_utc": "2026-12-15T14:29:01.033055+00:00",
+      "events": 8396,
+      "eligible": 8382,
+      "excluded": 14,
+      "cumulative_events": 78916,
+      "cumulative_eligible": 78790,
+      "cumulative_excluded": 126,
+      "trigger_duration_ms": 3478,
+      "observed_throughput_events_s": 2414.031,
+      "observed_memory_mb": {
+        "python_rss_mb": 68.82,
+        "spark_children_rss_mb": 687.85
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 17,
+      "file": "batch-018.parquet",
+      "historical_hour": 17,
+      "arrival_utc": "2026-12-15T14:29:01.556584+00:00",
+      "committed_utc": "2026-12-15T14:29:05.037873+00:00",
+      "events": 9932,
+      "eligible": 9914,
+      "excluded": 18,
+      "cumulative_events": 88848,
+      "cumulative_eligible": 88704,
+      "cumulative_excluded": 144,
+      "trigger_duration_ms": 3476,
+      "observed_throughput_events_s": 2857.307,
+      "observed_memory_mb": {
+        "python_rss_mb": 69.84,
+        "spark_children_rss_mb": 677.15
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 18,
+      "file": "batch-019.parquet",
+      "historical_hour": 18,
+      "arrival_utc": "2026-12-15T14:29:05.555461+00:00",
+      "committed_utc": "2026-12-15T14:29:09.137372+00:00",
+      "events": 10606,
+      "eligible": 10597,
+      "excluded": 9,
+      "cumulative_events": 99454,
+      "cumulative_eligible": 99301,
+      "cumulative_excluded": 153,
+      "trigger_duration_ms": 3566,
+      "observed_throughput_events_s": 2974.201,
+      "observed_memory_mb": {
+        "python_rss_mb": 70.83,
+        "spark_children_rss_mb": 638.65
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 19,
+      "file": "batch-020.parquet",
+      "historical_hour": 19,
+      "arrival_utc": "2026-12-15T14:29:09.662595+00:00",
+      "committed_utc": "2026-12-15T14:29:12.965139+00:00",
+      "events": 9729,
+      "eligible": 9718,
+      "excluded": 11,
+      "cumulative_events": 109183,
+      "cumulative_eligible": 109019,
+      "cumulative_excluded": 164,
+      "trigger_duration_ms": 3417,
+      "observed_throughput_events_s": 2847.234,
+      "observed_memory_mb": {
+        "python_rss_mb": 71.7,
+        "spark_children_rss_mb": 665.28
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 20,
+      "file": "batch-021.parquet",
+      "historical_hour": 20,
+      "arrival_utc": "2026-12-15T14:29:13.516572+00:00",
+      "committed_utc": "2026-12-15T14:29:16.957735+00:00",
+      "events": 9734,
+      "eligible": 9725,
+      "excluded": 9,
+      "cumulative_events": 118917,
+      "cumulative_eligible": 118744,
+      "cumulative_excluded": 173,
+      "trigger_duration_ms": 3389,
+      "observed_throughput_events_s": 2872.234,
+      "observed_memory_mb": {
+        "python_rss_mb": 72.55,
+        "spark_children_rss_mb": 686.83
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 21,
+      "file": "batch-022.parquet",
+      "historical_hour": 21,
+      "arrival_utc": "2026-12-15T14:29:17.472567+00:00",
+      "committed_utc": "2026-12-15T14:29:20.831756+00:00",
+      "events": 9811,
+      "eligible": 9801,
+      "excluded": 10,
+      "cumulative_events": 128728,
+      "cumulative_eligible": 128545,
+      "cumulative_excluded": 183,
+      "trigger_duration_ms": 3291,
+      "observed_throughput_events_s": 2981.161,
+      "observed_memory_mb": {
+        "python_rss_mb": 73.2,
+        "spark_children_rss_mb": 700.78
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 22,
+      "file": "batch-023.parquet",
+      "historical_hour": 22,
+      "arrival_utc": "2026-12-15T14:29:21.382611+00:00",
+      "committed_utc": "2026-12-15T14:29:24.843804+00:00",
+      "events": 9724,
+      "eligible": 9716,
+      "excluded": 8,
+      "cumulative_events": 138452,
+      "cumulative_eligible": 138261,
+      "cumulative_excluded": 191,
+      "trigger_duration_ms": 3434,
+      "observed_throughput_events_s": 2831.683,
+      "observed_memory_mb": {
+        "python_rss_mb": 73.41,
+        "spark_children_rss_mb": 710.55
+      },
+      "phase": "after_checkpoint_resume"
+    },
+    {
+      "batch_id": 23,
+      "file": "batch-024.parquet",
+      "historical_hour": 23,
+      "arrival_utc": "2026-12-15T14:29:25.511153+00:00",
+      "committed_utc": "2026-12-15T14:29:28.882738+00:00",
+      "events": 7379,
+      "eligible": 7373,
+      "excluded": 6,
+      "cumulative_events": 145831,
+      "cumulative_eligible": 145634,
+      "cumulative_excluded": 197,
+      "trigger_duration_ms": 3313,
+      "observed_throughput_events_s": 2227.286,
+      "observed_memory_mb": {
+        "python_rss_mb": 73.56,
+        "spark_children_rss_mb": 733.75
+      },
+      "phase": "after_checkpoint_resume"
+    }
+  ],
+  "demand_by_historical_hour": [
+    {
+      "hour": 0,
+      "pickup_count": 3309
+    },
+    {
+      "hour": 1,
+      "pickup_count": 1553
+    },
+    {
+      "hour": 2,
+      "pickup_count": 826
+    },
+    {
+      "hour": 3,
+      "pickup_count": 553
+    },
+    {
+      "hour": 4,
+      "pickup_count": 641
+    },
+    {
+      "hour": 5,
+      "pickup_count": 1296
+    },
+    {
+      "hour": 6,
+      "pickup_count": 2819
+    },
+    {
+      "hour": 7,
+      "pickup_count": 5387
+    },
+    {
+      "hour": 8,
+      "pickup_count": 6952
+    },
+    {
+      "hour": 9,
+      "pickup_count": 6875
+    },
+    {
+      "hour": 10,
+      "pickup_count": 5915
+    },
+    {
+      "hour": 11,
+      "pickup_count": 6163
+    },
+    {
+      "hour": 12,
+      "pickup_count": 6128
+    },
+    {
+      "hour": 13,
+      "pickup_count": 6462
+    },
+    {
+      "hour": 14,
+      "pickup_count": 7430
+    },
+    {
+      "hour": 15,
+      "pickup_count": 8099
+    },
+    {
+      "hour": 16,
+      "pickup_count": 8382
+    },
+    {
+      "hour": 17,
+      "pickup_count": 9914
+    },
+    {
+      "hour": 18,
+      "pickup_count": 10597
+    },
+    {
+      "hour": 19,
+      "pickup_count": 9718
+    },
+    {
+      "hour": 20,
+      "pickup_count": 9725
+    },
+    {
+      "hour": 21,
+      "pickup_count": 9801
+    },
+    {
+      "hour": 22,
+      "pickup_count": 9716
+    },
+    {
+      "hour": 23,
+      "pickup_count": 7373
+    }
+  ],
+  "top_zones": [
+    {
+      "zone_id": 237,
+      "pickup_count": 7341
+    },
+    {
+      "zone_id": 161,
+      "pickup_count": 6796
+    },
+    {
+      "zone_id": 236,
+      "pickup_count": 6743
+    },
+    {
+      "zone_id": 132,
+      "pickup_count": 5125
+    },
+    {
+      "zone_id": 162,
+      "pickup_count": 4850
+    },
+    {
+      "zone_id": 142,
+      "pickup_count": 4714
+    },
+    {
+      "zone_id": 186,
+      "pickup_count": 4291
+    },
+    {
+      "zone_id": 230,
+      "pickup_count": 4121
+    },
+    {
+      "zone_id": 234,
+      "pickup_count": 4013
+    },
+    {
+      "zone_id": 170,
+      "pickup_count": 3988
+    }
+  ],
+  "comparison": {
+    "status": "identical",
+    "detailed_cells": 3332,
+    "different_cells": 0,
+    "batch_total": 145831,
+    "stream_total": 145831
+  },
+  "performance": {
+    "events_per_batch": {
+      "min": 556,
+      "max": 10606,
+      "mean": 6076.292,
+      "median": 6678.5
+    },
+    "trigger_duration_seconds": {
+      "min": 3.291,
+      "max": 12.412,
+      "mean": 4.309,
+      "median": 3.576
+    },
+    "batch_throughput_events_s": {
+      "min": 148.188,
+      "max": 2981.161,
+      "mean": 1630.384,
+      "median": 1761.283
+    },
+    "sum_trigger_seconds": 103.424,
+    "resume_process_elapsed_seconds": 127.048,
+    "python_rss_mb_sampled": {
+      "min": 66.18,
+      "max": 105.01,
+      "mean": 86.507,
+      "median": 79.87
+    },
+    "spark_children_rss_mb_sampled": {
+      "min": 592.36,
+      "max": 733.75,
+      "mean": 677.732,
+      "median": 681.365
+    },
+    "combined_rss_mb_sampled": {
+      "min": 658.54,
+      "max": 830.6700000000001,
+      "mean": 764.239,
+      "median": 764.87
+    },
+    "sizes_bytes": {
+      "input": 966442,
+      "snapshots": 201652,
+      "checkpoint": 92740,
+      "progress": 10202,
+      "arrivals": 2232,
+      "final_snapshot_bytes": 13970
+    }
+  },
+  "animation": {
+    "mode": "saved_historical_results",
+    "frame_count": 24,
+    "frame_file": "frames.json",
+    "active_spark_query": false
+  }
+}

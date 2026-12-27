@@ -1,0 +1,14 @@
+# Versions observées sous Python 3.11.9 temporaire le 2026-12-16.
+# À utiliser pour reconstruire la .venv après installation durable de Python 3.11.
+pyspark==4.2.1
+pyarrow==24.0.0
+fastapi==0.141.1
+uvicorn==0.46.0
+requests==2.33.1
+beautifulsoup4==4.14.3
+tqdm==4.67.3
+pandas==2.2.3
+geopandas==1.2.1
+pydantic==2.13.4
+pytest==9.1.1
+httpx==0.28.1

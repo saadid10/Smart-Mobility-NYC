@@ -1,0 +1,112 @@
+﻿{
+    "version":  1,
+    "frozen_at_utc":  "2026-12-18T22:32:00.4613847Z",
+    "selected_model":  "jan_apr_LR",
+    "selection_rule":  "RMSE validation minimal, puis MAE, puis biais absolu ; sÃ©lection dÃ©finitive 8D",
+    "pipelines":  [
+                      {
+                          "name":  "april_LR",
+                          "checkpoint_zip_sha256":  "51d99745899636b8b1fa625bfcb61977ca089145e035ab4a6d0d9be1c80c27b7",
+                          "model_path":  "data/processed/step8d_colab_v1/pipelines/april_LR/PipelineModel"
+                      },
+                      {
+                          "name":  "april_RF",
+                          "checkpoint_zip_sha256":  "373b5802249b6cf01e0d3b4593f1dcde4fb21f6e56f38e610c3aed3e8176d543",
+                          "model_path":  "data/processed/step8d_colab_v1/pipelines/april_RF/PipelineModel"
+                      },
+                      {
+                          "name":  "april_GBT",
+                          "checkpoint_zip_sha256":  "569916428640b435041202fe7ac79b6b38fe79319388e9d06c87cbe725c430ef",
+                          "model_path":  "data/processed/step8d_colab_v1/pipelines/april_GBT/PipelineModel"
+                      },
+                      {
+                          "name":  "jan_apr_LR",
+                          "checkpoint_zip_sha256":  "de27d842cdb0df52b4402824c38bffa1dcb2b5f9da8d39b55aad09add39c965e",
+                          "model_path":  "data/processed/step8d_colab_v1/pipelines/jan_apr_LR/PipelineModel"
+                      },
+                      {
+                          "name":  "jan_apr_RF",
+                          "checkpoint_zip_sha256":  "765a2dc94d9ce1ca5d734da46faa4c113874f5960c48e2c637ff68c2b62e5ce8",
+                          "model_path":  "data/processed/step8d_colab_v1/pipelines/jan_apr_RF/PipelineModel"
+                      },
+                      {
+                          "name":  "jan_apr_GBT",
+                          "checkpoint_zip_sha256":  "e10ef1f624ec48cd064ac937698e58988e107c09e4c1810610c2a6b4d13290da",
+                          "model_path":  "data/processed/step8d_colab_v1/pipelines/jan_apr_GBT/PipelineModel"
+                      }
+                  ],
+    "source_features":  "data/processed/demand_features_2026_seasons_v1.parquet",
+    "source_8c_manifest_sha256":  "3457a6625b04eee8dc24b0791ba0890f373fe46578474670aae7aae8e2f06426",
+    "source_8d_zip_sha256":  "cf51c3fe026a52e9539c07d6ddf8a00e92afbd83cc2b4dd569e584acd2865447",
+    "baseline_features":  [
+                              "PULocationID_str",
+                              "Borough",
+                              "service_zone",
+                              "area_km2",
+                              "hour_num",
+                              "dow_num",
+                              "hour_sin",
+                              "hour_cos",
+                              "dow_sin",
+                              "dow_cos",
+                              "is_weekend_num",
+                              "lag_1h",
+                              "lag_2h",
+                              "lag_24h",
+                              "lag_168h",
+                              "rolling_mean_3h",
+                              "rolling_mean_24h",
+                              "zone_cum_mean"
+                          ],
+    "model_inputs":  [
+                         "Borough",
+                         "service_zone",
+                         "area_km2",
+                         "zone_cum_mean",
+                         "hour_num",
+                         "dow_num",
+                         "hour_sin",
+                         "hour_cos",
+                         "dow_sin",
+                         "dow_cos",
+                         "is_weekend_num",
+                         "lag_1h",
+                         "lag_2h",
+                         "lag_24h",
+                         "lag_168h",
+                         "rolling_mean_3h",
+                         "rolling_mean_24h"
+                     ],
+    "target":  "label = pickup_count",
+    "periods":  {
+                    "train_april":  "2026-04-08T00:00:00 \u003c= t \u003c 2026-05-01T00:00:00",
+                    "train_jan_apr":  "2026-01-08T00:00:00 \u003c= t \u003c 2026-02-01T00:00:00 OU train_april",
+                    "validation":  "2026-07-08T00:00:00 \u003c= t \u003c 2026-07-20T00:00:00",
+                    "test":  "2026-07-20T00:00:00 \u003c= t \u003c 2026-08-01T00:00:00"
+                },
+    "expected_rows":  {
+                          "train_april":  145176,
+                          "train_jan_apr":  296664,
+                          "validation":  75744,
+                          "test":  75744
+                      },
+    "rolling_protocol":  "one-step-ahead: historiques strictement antÃ©rieurs, fenÃªtres rÃ©initialisÃ©es au dÃ©but de chaque mois",
+    "metrics":  [
+                    "n",
+                    "MAE",
+                    "RMSE",
+                    "R2",
+                    "bias_prediction_minus_actual",
+                    "negative_count",
+                    "negative_fraction",
+                    "inference_seconds"
+                ],
+    "raw_prediction":  "prediction; mÃ©triques scientifiques principales et comparaison 8D",
+    "clipped_prediction":  "prediction_clipped = max(0, prediction); mÃ©triques secondaires et usage opÃ©rationnel",
+    "baselines":  [
+                      "lag_24h",
+                      "lag_168h"
+                  ],
+    "no_refit":  true,
+    "no_model_reselection_on_test":  true
+}

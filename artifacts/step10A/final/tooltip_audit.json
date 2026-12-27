@@ -1,0 +1,112 @@
+[
+  {
+    "name": "overview",
+    "mode": "3d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  },
+  {
+    "name": "overview",
+    "mode": "2d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  },
+  {
+    "name": "demand",
+    "mode": "3d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  },
+  {
+    "name": "demand",
+    "mode": "2d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  },
+  {
+    "name": "network",
+    "mode": "3d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  },
+  {
+    "name": "network",
+    "mode": "2d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  },
+  {
+    "name": "forecast",
+    "mode": "3d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  },
+  {
+    "name": "forecast",
+    "mode": "2d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  },
+  {
+    "name": "streaming",
+    "mode": "3d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  },
+  {
+    "name": "streaming",
+    "mode": "2d",
+    "found": true,
+    "style": {
+      "background": "rgb(17, 28, 46)",
+      "color": "rgb(241, 245, 249)",
+      "border": "rgb(51, 65, 85)"
+    },
+    "inside_map": true
+  }
+]

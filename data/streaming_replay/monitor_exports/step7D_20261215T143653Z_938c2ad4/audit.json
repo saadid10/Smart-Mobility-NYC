@@ -1,0 +1,28 @@
+{
+  "run_id": "20261215T142534Z-fa0b6c82",
+  "source_files": 24,
+  "commits": 24,
+  "offsets": 24,
+  "source_logs": 24,
+  "snapshots": 24,
+  "events": 145831,
+  "eligible": 145634,
+  "excluded": 197,
+  "sum_batch_deltas": 145831,
+  "bad_time": 0,
+  "source_input_row_equality": true,
+  "increment_per_file_equality": true,
+  "source_batch_stream_cell_equality": true,
+  "detailed_cells": 3332,
+  "geographic_zone_hour_cells": 3292,
+  "controlled_stop_after_batch": 11,
+  "resume_first_batch": 12,
+  "sizes_bytes": {
+    "input": 966442,
+    "snapshots": 201652,
+    "checkpoint": 92740,
+    "progress": 10202,
+    "arrivals": 2232,
+    "final_snapshot_bytes": 13970
+  }
+}

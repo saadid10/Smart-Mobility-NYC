@@ -1,0 +1,484 @@
+{
+  "period" : "2026-10",
+  "input_run_id" : "20261214T195654Z-a41f309d",
+  "analysis_run_id" : "analysis-20261214T200618Z-38fc67fa",
+  "vertices" : 263,
+  "edges" : 37135,
+  "non_loop_edges" : 36888,
+  "self_loop_edges" : 247,
+  "graph_trips" : 4337309,
+  "self_loop_trips" : 171843,
+  "in_strength_sum" : 4337309,
+  "out_strength_sum" : 4337309,
+  "in_degree_sum" : 36888,
+  "out_degree_sum" : 36888,
+  "weak_component_count" : 6,
+  "largest_weak_component_size" : 258,
+  "isolated_vertex_count" : 5,
+  "isolated_vertex_ids" : [ 103, 104, 105, 110, 199 ],
+  "weak_components" : [ {
+    "component_id" : 1,
+    "size" : 258
+  }, {
+    "component_id" : 103,
+    "size" : 1
+  }, {
+    "component_id" : 104,
+    "size" : 1
+  }, {
+    "component_id" : 105,
+    "size" : 1
+  }, {
+    "component_id" : 110,
+    "size" : 1
+  }, {
+    "component_id" : 199,
+    "size" : 1
+  } ],
+  "top_in_strength" : [ {
+    "rank" : 1,
+    "id" : 236,
+    "Zone" : "Upper East Side North",
+    "Borough" : "Manhattan",
+    "value" : 182454.0
+  }, {
+    "rank" : 2,
+    "id" : 237,
+    "Zone" : "Upper East Side South",
+    "Borough" : "Manhattan",
+    "value" : 180834.0
+  }, {
+    "rank" : 3,
+    "id" : 161,
+    "Zone" : "Midtown Center",
+    "Borough" : "Manhattan",
+    "value" : 143247.0
+  }, {
+    "rank" : 4,
+    "id" : 142,
+    "Zone" : "Lincoln Square East",
+    "Borough" : "Manhattan",
+    "value" : 117524.0
+  }, {
+    "rank" : 5,
+    "id" : 230,
+    "Zone" : "Times Sq/Theatre District",
+    "Borough" : "Manhattan",
+    "value" : 114087.0
+  }, {
+    "rank" : 6,
+    "id" : 239,
+    "Zone" : "Upper West Side South",
+    "Borough" : "Manhattan",
+    "value" : 112590.0
+  }, {
+    "rank" : 7,
+    "id" : 162,
+    "Zone" : "Midtown East",
+    "Borough" : "Manhattan",
+    "value" : 112508.0
+  }, {
+    "rank" : 8,
+    "id" : 170,
+    "Zone" : "Murray Hill",
+    "Borough" : "Manhattan",
+    "value" : 112026.0
+  }, {
+    "rank" : 9,
+    "id" : 141,
+    "Zone" : "Lenox Hill West",
+    "Borough" : "Manhattan",
+    "value" : 107132.0
+  }, {
+    "rank" : 10,
+    "id" : 68,
+    "Zone" : "East Chelsea",
+    "Borough" : "Manhattan",
+    "value" : 106986.0
+  } ],
+  "top_out_strength" : [ {
+    "rank" : 1,
+    "id" : 237,
+    "Zone" : "Upper East Side South",
+    "Borough" : "Manhattan",
+    "value" : 202671.0
+  }, {
+    "rank" : 2,
+    "id" : 236,
+    "Zone" : "Upper East Side North",
+    "Borough" : "Manhattan",
+    "value" : 181058.0
+  }, {
+    "rank" : 3,
+    "id" : 161,
+    "Zone" : "Midtown Center",
+    "Borough" : "Manhattan",
+    "value" : 171469.0
+  }, {
+    "rank" : 4,
+    "id" : 132,
+    "Zone" : "JFK Airport",
+    "Borough" : "Queens",
+    "value" : 145674.0
+  }, {
+    "rank" : 5,
+    "id" : 142,
+    "Zone" : "Lincoln Square East",
+    "Borough" : "Manhattan",
+    "value" : 135339.0
+  }, {
+    "rank" : 6,
+    "id" : 162,
+    "Zone" : "Midtown East",
+    "Borough" : "Manhattan",
+    "value" : 127719.0
+  }, {
+    "rank" : 7,
+    "id" : 79,
+    "Zone" : "East Village",
+    "Borough" : "Manhattan",
+    "value" : 121778.0
+  }, {
+    "rank" : 8,
+    "id" : 186,
+    "Zone" : "Penn Station/Madison Sq West",
+    "Borough" : "Manhattan",
+    "value" : 120979.0
+  }, {
+    "rank" : 9,
+    "id" : 230,
+    "Zone" : "Times Sq/Theatre District",
+    "Borough" : "Manhattan",
+    "value" : 115273.0
+  }, {
+    "rank" : 10,
+    "id" : 138,
+    "Zone" : "LaGuardia Airport",
+    "Borough" : "Queens",
+    "value" : 114617.0
+  } ],
+  "top_in_degree" : [ {
+    "rank" : 1,
+    "id" : 132,
+    "Zone" : "JFK Airport",
+    "Borough" : "Queens",
+    "value" : 222.0
+  }, {
+    "rank" : 2,
+    "id" : 140,
+    "Zone" : "Lenox Hill East",
+    "Borough" : "Manhattan",
+    "value" : 222.0
+  }, {
+    "rank" : 3,
+    "id" : 162,
+    "Zone" : "Midtown East",
+    "Borough" : "Manhattan",
+    "value" : 214.0
+  }, {
+    "rank" : 4,
+    "id" : 230,
+    "Zone" : "Times Sq/Theatre District",
+    "Borough" : "Manhattan",
+    "value" : 214.0
+  }, {
+    "rank" : 5,
+    "id" : 68,
+    "Zone" : "East Chelsea",
+    "Borough" : "Manhattan",
+    "value" : 213.0
+  }, {
+    "rank" : 6,
+    "id" : 170,
+    "Zone" : "Murray Hill",
+    "Borough" : "Manhattan",
+    "value" : 213.0
+  }, {
+    "rank" : 7,
+    "id" : 231,
+    "Zone" : "TriBeCa/Civic Center",
+    "Borough" : "Manhattan",
+    "value" : 213.0
+  }, {
+    "rank" : 8,
+    "id" : 48,
+    "Zone" : "Clinton East",
+    "Borough" : "Manhattan",
+    "value" : 212.0
+  }, {
+    "rank" : 9,
+    "id" : 137,
+    "Zone" : "Kips Bay",
+    "Borough" : "Manhattan",
+    "value" : 211.0
+  }, {
+    "rank" : 10,
+    "id" : 138,
+    "Zone" : "LaGuardia Airport",
+    "Borough" : "Queens",
+    "value" : 211.0
+  } ],
+  "top_out_degree" : [ {
+    "rank" : 1,
+    "id" : 132,
+    "Zone" : "JFK Airport",
+    "Borough" : "Queens",
+    "value" : 256.0
+  }, {
+    "rank" : 2,
+    "id" : 138,
+    "Zone" : "LaGuardia Airport",
+    "Borough" : "Queens",
+    "value" : 252.0
+  }, {
+    "rank" : 3,
+    "id" : 68,
+    "Zone" : "East Chelsea",
+    "Borough" : "Manhattan",
+    "value" : 250.0
+  }, {
+    "rank" : 4,
+    "id" : 161,
+    "Zone" : "Midtown Center",
+    "Borough" : "Manhattan",
+    "value" : 250.0
+  }, {
+    "rank" : 5,
+    "id" : 79,
+    "Zone" : "East Village",
+    "Borough" : "Manhattan",
+    "value" : 249.0
+  }, {
+    "rank" : 6,
+    "id" : 164,
+    "Zone" : "Midtown South",
+    "Borough" : "Manhattan",
+    "value" : 248.0
+  }, {
+    "rank" : 7,
+    "id" : 170,
+    "Zone" : "Murray Hill",
+    "Borough" : "Manhattan",
+    "value" : 248.0
+  }, {
+    "rank" : 8,
+    "id" : 230,
+    "Zone" : "Times Sq/Theatre District",
+    "Borough" : "Manhattan",
+    "value" : 248.0
+  }, {
+    "rank" : 9,
+    "id" : 186,
+    "Zone" : "Penn Station/Madison Sq West",
+    "Borough" : "Manhattan",
+    "value" : 247.0
+  }, {
+    "rank" : 10,
+    "id" : 140,
+    "Zone" : "Lenox Hill East",
+    "Borough" : "Manhattan",
+    "value" : 246.0
+  } ],
+  "top_pagerank_topology" : [ {
+    "rank" : 1,
+    "id" : 132,
+    "Zone" : "JFK Airport",
+    "Borough" : "Queens",
+    "value" : 1.6984669599328925
+  }, {
+    "rank" : 2,
+    "id" : 231,
+    "Zone" : "TriBeCa/Civic Center",
+    "Borough" : "Manhattan",
+    "value" : 1.626701711575877
+  }, {
+    "rank" : 3,
+    "id" : 162,
+    "Zone" : "Midtown East",
+    "Borough" : "Manhattan",
+    "value" : 1.6063952825913876
+  }, {
+    "rank" : 4,
+    "id" : 246,
+    "Zone" : "West Chelsea/Hudson Yards",
+    "Borough" : "Manhattan",
+    "value" : 1.6016048964981668
+  }, {
+    "rank" : 5,
+    "id" : 48,
+    "Zone" : "Clinton East",
+    "Borough" : "Manhattan",
+    "value" : 1.594624892736058
+  }, {
+    "rank" : 6,
+    "id" : 87,
+    "Zone" : "Financial District North",
+    "Borough" : "Manhattan",
+    "value" : 1.5912165701149077
+  }, {
+    "rank" : 7,
+    "id" : 140,
+    "Zone" : "Lenox Hill East",
+    "Borough" : "Manhattan",
+    "value" : 1.5808545150605922
+  }, {
+    "rank" : 8,
+    "id" : 138,
+    "Zone" : "LaGuardia Airport",
+    "Borough" : "Queens",
+    "value" : 1.5769924786910712
+  }, {
+    "rank" : 9,
+    "id" : 234,
+    "Zone" : "Union Sq",
+    "Borough" : "Manhattan",
+    "value" : 1.5494496602447911
+  }, {
+    "rank" : 10,
+    "id" : 228,
+    "Zone" : "Sunset Park West",
+    "Borough" : "Brooklyn",
+    "value" : 1.5292541557168793
+  } ],
+  "top_corridors" : [ {
+    "rank" : 1,
+    "src" : 237,
+    "dst" : 236,
+    "src_zone" : "Upper East Side South",
+    "dst_zone" : "Upper East Side North",
+    "trip_count" : 29766
+  }, {
+    "rank" : 2,
+    "src" : 236,
+    "dst" : 237,
+    "src_zone" : "Upper East Side North",
+    "dst_zone" : "Upper East Side South",
+    "trip_count" : 25542
+  }, {
+    "rank" : 3,
+    "src" : 161,
+    "dst" : 237,
+    "src_zone" : "Midtown Center",
+    "dst_zone" : "Upper East Side South",
+    "trip_count" : 12380
+  }, {
+    "rank" : 4,
+    "src" : 237,
+    "dst" : 161,
+    "src_zone" : "Upper East Side South",
+    "dst_zone" : "Midtown Center",
+    "trip_count" : 11541
+  }, {
+    "rank" : 5,
+    "src" : 161,
+    "dst" : 236,
+    "src_zone" : "Midtown Center",
+    "dst_zone" : "Upper East Side North",
+    "trip_count" : 10197
+  }, {
+    "rank" : 6,
+    "src" : 142,
+    "dst" : 239,
+    "src_zone" : "Lincoln Square East",
+    "dst_zone" : "Upper West Side South",
+    "trip_count" : 9854
+  }, {
+    "rank" : 7,
+    "src" : 237,
+    "dst" : 162,
+    "src_zone" : "Upper East Side South",
+    "dst_zone" : "Midtown East",
+    "trip_count" : 9776
+  }, {
+    "rank" : 8,
+    "src" : 239,
+    "dst" : 142,
+    "src_zone" : "Upper West Side South",
+    "dst_zone" : "Lincoln Square East",
+    "trip_count" : 9391
+  }, {
+    "rank" : 9,
+    "src" : 236,
+    "dst" : 161,
+    "src_zone" : "Upper East Side North",
+    "dst_zone" : "Midtown Center",
+    "trip_count" : 9002
+  }, {
+    "rank" : 10,
+    "src" : 239,
+    "dst" : 238,
+    "src_zone" : "Upper West Side South",
+    "dst_zone" : "Upper West Side North",
+    "trip_count" : 8981
+  }, {
+    "rank" : 11,
+    "src" : 141,
+    "dst" : 236,
+    "src_zone" : "Lenox Hill West",
+    "dst_zone" : "Upper East Side North",
+    "trip_count" : 8824
+  }, {
+    "rank" : 12,
+    "src" : 142,
+    "dst" : 237,
+    "src_zone" : "Lincoln Square East",
+    "dst_zone" : "Upper East Side South",
+    "trip_count" : 8495
+  }, {
+    "rank" : 13,
+    "src" : 237,
+    "dst" : 142,
+    "src_zone" : "Upper East Side South",
+    "dst_zone" : "Lincoln Square East",
+    "trip_count" : 8403
+  }, {
+    "rank" : 14,
+    "src" : 236,
+    "dst" : 141,
+    "src_zone" : "Upper East Side North",
+    "dst_zone" : "Lenox Hill West",
+    "trip_count" : 8335
+  }, {
+    "rank" : 15,
+    "src" : 142,
+    "dst" : 236,
+    "src_zone" : "Lincoln Square East",
+    "dst_zone" : "Upper East Side North",
+    "trip_count" : 8293
+  }, {
+    "rank" : 16,
+    "src" : 237,
+    "dst" : 141,
+    "src_zone" : "Upper East Side South",
+    "dst_zone" : "Lenox Hill West",
+    "trip_count" : 8279
+  }, {
+    "rank" : 17,
+    "src" : 236,
+    "dst" : 239,
+    "src_zone" : "Upper East Side North",
+    "dst_zone" : "Upper West Side South",
+    "trip_count" : 8213
+  }, {
+    "rank" : 18,
+    "src" : 142,
+    "dst" : 238,
+    "src_zone" : "Lincoln Square East",
+    "dst_zone" : "Upper West Side North",
+    "trip_count" : 8121
+  }, {
+    "rank" : 19,
+    "src" : 162,
+    "dst" : 237,
+    "src_zone" : "Midtown East",
+    "dst_zone" : "Upper East Side South",
+    "trip_count" : 8028
+  }, {
+    "rank" : 20,
+    "src" : 132,
+    "dst" : 230,
+    "src_zone" : "JFK Airport",
+    "dst_zone" : "Times Sq/Theatre District",
+    "trip_count" : 7957
+  } ]
+}

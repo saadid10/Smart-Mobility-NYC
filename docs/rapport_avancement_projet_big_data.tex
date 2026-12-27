@@ -1,0 +1,934 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage[a4paper,top=1.95cm,bottom=1.9cm,left=1.65cm,right=1.65cm,headheight=22pt]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage[hidelinks,colorlinks=true,linkcolor=Navy,urlcolor=MedBlue,citecolor=Navy]{hyperref}
+
+% ---- Palette sobre : bleu nuit, bleu clair, gris et blanc ----
+\definecolor{Navy}{HTML}{0F2744}
+\definecolor{MedBlue}{HTML}{1D5B9B}
+\definecolor{SkyBlue}{HTML}{3E8ED0}
+\definecolor{LightBlue}{HTML}{EAF2FA}
+\definecolor{Slate}{HTML}{475569}
+\definecolor{LightGray}{HTML}{F4F6F9}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+\definecolor{OkGreen}{HTML}{15803D}
+\definecolor{OkBg}{HTML}{DCFCE7}
+\definecolor{PlanGray}{HTML}{64748B}
+\definecolor{PlanBg}{HTML}{F1F5F9}
+\definecolor{CodeBg}{HTML}{F8FAFC}
+\definecolor{CodeKw}{HTML}{1D4ED8}
+\definecolor{CodeStr}{HTML}{0F766E}
+\definecolor{CodeCom}{HTML}{64748B}
+
+% ---- Typographie générale ----
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.14}
+\setlist[itemize]{itemsep=1.5pt,topsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{itemsep=1.5pt,topsep=2pt,leftmargin=1.5em}
+\emergencystretch=2em
+
+% ---- En-têtes et pieds de page ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate}\textbf{Smart Mobility} — Urban Taxi Demand Intelligence Platform}
+\fancyhead[R]{\small\color{Slate}Module Big Data | EMSI Marrakech}
+\fancyfoot[L]{\small\color{Slate}5\textsuperscript{e} année Data \& IA — Année universitaire 2026--2027}
+\fancyfoot[R]{\small\color{Navy}\textbf{Page \thepage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{BorderGray}\leaders\hrule height \footrulewidth\hfill}}
+
+% ---- Style des titres ----
+\titleformat{\section}
+  {\Large\bfseries\color{Navy}}
+  {\colorbox{Navy}{\color{white}\strut\ \thesection\ }}{0.6em}{}
+  [\vspace{-4pt}{\color{SkyBlue}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{MedBlue}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% ---- Style des blocs de code (Python / SQL) ----
+\lstdefinestyle{pysparkstyle}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize\color{Navy},
+  keywordstyle=\bfseries\color{CodeKw},
+  stringstyle=\color{CodeStr},
+  commentstyle=\itshape\color{CodeCom},
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{BorderGray},
+  framesep=6pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  tabsize=4,
+  numbers=left,
+  numberstyle=\tiny\color{PlanGray},
+  numbersep=8pt,
+  xleftmargin=12pt,
+  xrightmargin=4pt,
+  aboveskip=6pt,
+  belowskip=4pt,
+  literate=
+    {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+    {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1
+    {ô}{{\^o}}1 {î}{{\^i}}1 {ï}{{\"i}}1
+    {ù}{{\`u}}1 {û}{{\^u}}1 {ü}{{\"u}}1
+    {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {À}{{\`A}}1 {Ç}{{\c{C}}}1 {Ô}{{\^O}}1
+    {→}{{$\rightarrow$}}1 {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {×}{{$\times$}}1
+    {—}{{---}}1 {–}{{--}}1
+}
+\lstset{style=pysparkstyle}
+
+% ---- Boîte d'encadré pédagogique ----
+\newtcolorbox{infobox}[1]{
+  colback=LightBlue,
+  colframe=MedBlue,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=Navy,
+  title=#1,
+  breakable
+}
+
+\newtcolorbox{warnbox}[1]{
+  colback=LightGray,
+  colframe=Slate,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  fonttitle=\bfseries\small\color{white},
+  colbacktitle=Slate,
+  title=#1,
+  breakable
+}
+
+\newcommand{\badgeok}[1]{\colorbox{OkBg}{\strut\scriptsize\bfseries\color{OkGreen}\ #1\ }}
+\newcommand{\badgeplan}[1]{\colorbox{PlanBg}{\strut\scriptsize\bfseries\color{PlanGray}\ #1\ }}
+\newcommand{\code}[1]{\texttt{\small\color{MedBlue}#1}}
+
+% Chemin des graphiques générés dans le répertoire scratch
+\graphicspath{{C:/Users/Mahdi/.gemini/antigravity/brain/5a411c80-1bc0-44a8-a1aa-27559ee502bb/scratch/charts/}}
+
+\begin{document}
+
+% ====================================================================
+% PAGE DE GARDE
+% ====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+  % Bandeau institutionnel supérieur
+  \noindent\colorbox{Navy}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep}{%
+      \vspace{12pt}
+      \centering
+      {\color{white}\large\bfseries ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR — EMSI MARRAKECH}\\[4pt]
+      {\color{LightBlue}\normalsize 5\textsuperscript{e} année Ingénierie — Filière Data \& Intelligence Artificielle}
+      \vspace{10pt}
+    }%
+  }
+
+  \vspace{2.6cm}
+  {\color{MedBlue}\large\bfseries RAPPORT D'AVANCEMENT DU PROJET}\\[8pt]
+  {\color{SkyBlue}\rule{0.45\textwidth}{2pt}}\\[1.0cm]
+
+  {\color{Navy}\Huge\bfseries Smart Mobility}\\[10pt]
+  {\color{MedBlue}\LARGE\bfseries Urban Taxi Demand Intelligence Platform}\\[12pt]
+  {\color{Slate}\large Analyse distribuée de la mobilité urbaine à New York City et prédiction\\ de la demande horaire de taxis jaunes avec Apache Spark}\\[1.4cm]
+
+  % Encadré récapitulatif des résultats clés
+  \begin{tcolorbox}[colback=LightBlue,colframe=MedBlue,width=0.90\textwidth,boxrule=0.8pt,arc=4pt]
+    \centering
+    \begin{tabular}{cccc}
+      \textbf{\Large\color{Navy}4 366 094} & \textbf{\Large\color{Navy}263} & \textbf{\Large\color{Navy}744 h} & \textbf{\Large\color{OkGreen}0,9593} \\
+      \footnotesize\color{Slate}trajets bruts (oct. 2026) &
+      \footnotesize\color{Slate}zones géographiques &
+      \footnotesize\color{Slate}couverture horaire &
+      \footnotesize\color{Slate}R\textsuperscript{2} Test (GBT causal) \\
+    \end{tabular}
+  \end{tcolorbox}
+
+  \vspace{1.8cm}
+
+  % Informations académiques
+  \begin{tabularx}{0.88\textwidth}{>{\bfseries\color{Navy}}l X}
+    \toprule
+    \rowcolor{LightGray}
+    Module & Big Data \\
+    Filière & Data \& Intelligence Artificielle (5\textsuperscript{e} année) \\
+    Année universitaire & 2026--2027 \\
+    \rowcolor{LightGray}
+    Encadrante & Professeure du module Big Data \\
+    État du projet & Étapes 1 à 5 terminées (Étapes 6 à 8 prévues) \\
+    Date du rapport & 14 décembre 2026 \\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{1.2cm}
+
+  \begin{tcolorbox}[colback=white,colframe=BorderGray,width=0.88\textwidth,boxrule=0.8pt,arc=3pt,title={\small\bfseries Groupe de projet (3 étudiants — champs à compléter)},colbacktitle=Navy,fonttitle=\color{white}]
+    \begin{tabularx}{\textwidth}{X X X}
+      \textbf{Étudiant 1 :} & \textbf{Étudiant 2 :} & \textbf{Étudiant 3 :} \\[6pt]
+      \underline{\hspace{4.2cm}} & \underline{\hspace{4.2cm}} & \underline{\hspace{4.2cm}} \\[4pt]
+      \footnotesize\color{Slate}Nom \& Prénom & \footnotesize\color{Slate}Nom \& Prénom & \footnotesize\color{Slate}Nom \& Prénom \\
+    \end{tabularx}
+  \end{tcolorbox}
+
+  \vfill
+  {\color{Slate}\small Environnement technique local : Windows 11 · 8 Go RAM · Python 3.11.9 · Java 17 · Apache Spark / PySpark 4.2.1}
+\end{center}
+\end{titlepage}
+
+% ====================================================================
+% TABLE DES MATIÈRES
+% ====================================================================
+\newpage
+\tableofcontents
+\vspace{10pt}
+\begin{infobox}{Note d'intégrité documentaire}
+  Toutes les statistiques, métriques, temps d'exécution, figures et extraits de code présentés dans ce rapport proviennent directement des fichiers et exécutions réelles du projet \textbf{ProjetSparkIADATA} au 14 décembre 2026. Aucune étape future (GraphX, Structured Streaming, Streamlit) n'est présentée comme terminée.
+\end{infobox}
+\newpage
+
+% ====================================================================
+% 1. INTRODUCTION GÉNÉRALE
+% ====================================================================
+\section{Introduction générale}
+
+\subsection{Contexte du Big Data dans le transport urbain}
+Les métropoles modernes génèrent quotidiennement des millions d'enregistrements de mobilité (courses de taxis, trajets VTC, transactions de transport public, capteurs de trafic). L'exploitation de ces volumes massifs par les technologies \textbf{Big Data} permet de transformer des traces brutes en indicateurs décisionnels fiables : identification des zones de forte demande, détection des heures de congestion, compréhension des déplacements inter-quartiers et anticipation de la demande future.
+
+\subsection{Problématique}
+Dans une ville aussi dense que New York City (NYC), la demande en taxis jaunes varie fortement selon l'espace (quartiers d'affaires, quartiers résidentiels, aéroports) et le temps (heures de pointe, nuit, jours ouvrés, week-ends, événements). La problématique retenue pour notre projet est la suivante :
+
+\begin{infobox}{Problématique centrale}
+  Comment exploiter de manière distribuée les données historiques des taxis jaunes de New York City afin d'analyser finement la demande spatio-temporelle, de cartographier les flux de déplacement et de prédire de façon fiable le nombre de prises en charge (\textit{pickups}) par zone et par heure à court terme ?
+\end{infobox}
+
+\subsection{Objectifs et solution envisagée}
+Le projet \textbf{Smart Mobility – Urban Taxi Demand Intelligence Platform} s'articule autour de six objectifs complémentaires :
+\begin{enumerate}
+  \item \textbf{Acquérir et organiser} de manière reproductible les datasets officiels NYC TLC.
+  \item \textbf{Explorer et nettoyer} les données brutes tout en préservant l'intégrité des sources.
+  \item \textbf{Analyser} les volumes de demande par borough, heure, jour et corridor origine-destination avec \textbf{RDD} et \textbf{Spark SQL}.
+  \item \textbf{Prédire} le nombre de \code{pickup\_count} par zone et par heure à horizon 1 heure avec \textbf{Spark MLlib} sans fuite temporelle.
+  \item \textbf{Analyser le réseau de mobilité} (zones comme sommets, flux comme arêtes pondérées) avec \textbf{GraphX / Scala} \textit{(étape prévue)}.
+  \item \textbf{Simuler un flux historique} avec \textbf{Structured Streaming} et restituer les résultats dans un \textbf{dashboard Streamlit} \textit{(étapes prévues)}.
+\end{enumerate}
+
+\subsection{Périmètre géographique et temporel}
+Le périmètre d'étude est volontairement circonscrit à \textbf{New York City} et aux \textbf{taxis jaunes (\textit{Yellow Taxis})} officiellement enregistrés par la \textit{NYC Taxi \& Limousine Commission (TLC)}. L'expérimentation actuelle porte exclusivement sur le mois d'\textbf{octobre 2026} (mois complet le plus récent disponible lors de l'acquisition du 9 décembre 2026).
+
+% ====================================================================
+% 2. PRÉSENTATION DES DONNÉES
+% ====================================================================
+\section{Présentation des données}
+
+Trois jeux de données complémentaires, téléchargés depuis le portail officiel de la NYC TLC (\url{https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page}), forment la base brute immuable stockée dans \code{data/raw/}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Récapitulatif des trois datasets officiels utilisés (période d'expérimentation : octobre 2026)}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}}p{3.1cm} p{2.3cm} r p{2.2cm} X}
+    \toprule
+    \rowcolor{Navy}
+    {\color{white}Dataset} & {\color{white}Format} & {\color{white}Volume / Taille} & {\color{white}Période} & {\color{white}Rôle dans le projet} \\
+    \midrule
+    Yellow Taxi Trip Records & Apache Parquet & 4 366 094 lignes \newline 21 colonnes \newline 71,56 MiB & Octobre 2026 \newline (publié 07/12/2026) & Dataset principal : enregistrements individuels de trajets (\code{tpep\_pickup\_datetime}, \code{PULocationID}, \code{DOLocationID}, distance, tarifs, \code{request\_source}). \\
+    \rowcolor{LightGray}
+    Taxi Zone Lookup & CSV (UTF-8) & 265 zones \newline 4 colonnes \newline 12,04 KiB & Référentiel TLC \newline (22/02/2024) & Table de correspondance reliant \code{LocationID} (1 à 265) aux noms de \code{Zone}, \code{Borough} et \code{service\_zone}. \\
+    Taxi Zones Shapefile & ESRI Shapefile \newline (.shp/.dbf/.shx/.prj) & 263 géométries \newline 7 colonnes \newline 998,61 KiB (zip) & Référentiel SIG \newline (19/02/2026) & Contours géographiques officiels des zones NYC (\code{EPSG:2263}) pour la cartographie choroplèthe. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Principales colonnes du fichier Yellow Taxi}
+Le fichier \code{yellow\_tripdata\_2026-10.parquet} comporte \textbf{21 colonnes}, dont deux colonnes récentes absentes des anciens schémas TLC (\code{cbd\_congestion\_fee} et \code{request\_source}) :
+\begin{itemize}
+  \item \textbf{Horodatage :} \code{tpep\_pickup\_datetime}, \code{tpep\_dropoff\_datetime} (\code{timestamp\_ntz}).
+  \item \textbf{Localisation :} \code{PULocationID} (départ) et \code{DOLocationID} (arrivée).
+  \item \textbf{Caractéristiques de course :} \code{VendorID}, \code{passenger\_count}, \code{trip\_distance}, \code{RatecodeID}, \code{store\_and\_fwd\_flag}, \code{payment\_type}, \code{request\_source}.
+  \item \textbf{Montants financiers :} \code{fare\_amount}, \code{extra}, \code{mta\_tax}, \code{tip\_amount}, \code{tolls\_amount}, \code{improvement\_surcharge}, \code{congestion\_surcharge}, \code{Airport\_fee}, \code{cbd\_congestion\_fee}, \code{total\_amount}.
+\end{itemize}
+
+\subsection{Pourquoi utiliser le format Apache Parquet ?}
+Le format \textbf{Parquet} est un format colonnaire binaire compressé (Snappy) particulièrement adapté à Apache Spark sur une machine locale de 8 Go de RAM :
+\begin{itemize}
+  \item \textbf{Élagage colonnaire (\textit{column pruning}) :} Spark ne lit que les colonnes nécessaires à une requête ou à un modèle, réduisant fortement la RAM et les entrées/sorties disque.
+  \item \textbf{Compression efficace :} les 4,37 millions de trajets bruts occupent seulement \textbf{71,56 MiB} (contre plusieurs centaines de mégaoctets en CSV).
+  \item \textbf{Préservation stricte du schéma :} les types (\code{timestamp\_ntz}, \code{int32}, \code{double}, \code{string}) sont stockés dans les métadonnées sans nécessiter d'inférence coûteuse à chaque lecture.
+\end{itemize}
+
+% ====================================================================
+% 3. ARCHITECTURE ET TECHNOLOGIES
+% ====================================================================
+\section{Architecture et technologies}
+
+Le projet fonctionne entièrement en \textbf{mode local} (\code{local[*]}) sur Windows 11 (8 Go de RAM, Python 3.11.9, Java 17.0.12, \code{HADOOP\_HOME=C:\textbackslash hadoop} avec \code{winutils.exe} présent pour les écritures Parquet). La figure~\ref{fig:arch} présente l'architecture globale et distingue les composants déjà réalisés (étapes 1 à 5) de ceux prévus (étapes 6 à 8).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{fig_architecture.png}
+  \caption{Architecture technique de la plateforme Smart Mobility NYC : pipeline réalisé (haut) et briques prévues (bas).}
+  \label{fig:arch}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Pile technologique du projet et état d'avancement réel}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}}p{3.2cm} p{2.3cm} X p{2.1cm}}
+    \toprule
+    \rowcolor{Navy}
+    {\color{white}Technologie} & {\color{white}Version} & {\color{white}Rôle dans le projet} & {\color{white}Statut} \\
+    \midrule
+    Python & 3.11.9 & Langage d'orchestration, scripting et analyse légère. & \badgeok{Réalisé} \\
+    \rowcolor{LightGray}
+    Apache Spark / PySpark & 4.2.1 & Moteur de calcul distribué en mode local (\code{local[*]}). & \badgeok{Réalisé} \\
+    Spark RDD & via PySpark & Transformations bas niveau (\code{map}, \code{filter}, \code{reduceByKey}, \code{sortBy}). & \badgeok{Réalisé} \\
+    \rowcolor{LightGray}
+    Spark DataFrames & via PySpark & Nettoyage, jointures broadcast, agrégations et fenêtres. & \badgeok{Réalisé} \\
+    Spark SQL & via PySpark & Vues temporaires et requêtes SQL analytiques (Q0--Q6b). & \badgeok{Réalisé} \\
+    \rowcolor{LightGray}
+    Spark MLlib & via PySpark & Pipeline prédictif (\code{RandomForest}, \code{GBT}, évaluation). & \badgeok{Réalisé} \\
+    Apache Parquet & Snappy & Stockage colonnaire compressé dans \code{data/raw} et \code{processed}. & \badgeok{Réalisé} \\
+    \rowcolor{LightGray}
+    GeoPandas / Shapely & 1.2.1 / 2.2.0 & Validation topologique et reprojection \code{EPSG:2263} $\rightarrow$ \code{4326}. & \badgeok{Réalisé} \\
+    Scala / GraphX & JAR 2.13 embarqué & Analyse de graphe des flux OD (PageRank, degrés, corridors). & \badgeplan{Prévu} \\
+    \rowcolor{LightGray}
+    Structured Streaming & via PySpark & Simulation de flux historique par micro-batches horaires. & \badgeplan{Prévu} \\
+    Streamlit & 1.57.0 installé & Dashboard interactif (cartes, séries horaires, MLlib). & \badgeplan{Prévu} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ====================================================================
+% 4. ÉTAPE 1 — ACQUISITION DES DONNÉES
+% ====================================================================
+\section{Étape 1 — Acquisition des données}
+
+L'acquisition repose sur le script idempotent \code{scripts/download\_data.py}. Plutôt que de figer des liens devinés, le script interroge directement la page officielle NYC TLC avec \code{requests} et \code{BeautifulSoup}, vérifie la taille distante via HTTP \code{HEAD} (\code{Accept-Encoding: identity}), télécharge les fichiers en flux (\textit{streaming} par blocs de 256 KiB via fichier temporaire \code{.part}) et ignore les fichiers déjà présents et valides.
+
+\subsection{Organisation des dossiers du projet}
+Les fichiers bruts sont isolés dans \code{data/raw/} (\code{yellow\_taxi/}, \code{taxi\_zone\_lookup/}, \code{taxi\_zone\_shapefile/}), les sorties transformées dans \code{data/processed/}, les scripts numérotés dans \code{scripts/} et l'ensemble des rapports techniques dans \code{docs/}. L'archive \code{taxi\_zones.zip} est extraite de manière sécurisée (contrôle anti \textit{Zip-Slip}) et tous les composants obligatoires (\code{.shp}, \code{.shx}, \code{.dbf}, \code{.prj}, \code{.cpg}) ont été vérifiés.
+
+\subsection{Extrait réel — Téléchargement en flux (\texttt{scripts/download\_data.py})}
+\begin{lstlisting}[caption={Téléchargement en streaming par blocs de 256 KiB avec contrôle de complétude (\code{scripts/download\_data.py}, lignes 225--259).}]
+    try:
+        with session.get(remote.url, stream=True, timeout=REQUEST_TIMEOUT) as resp:
+            resp.raise_for_status()
+            total_header = resp.headers.get("Content-Length")
+            total_bytes = (
+                int(total_header)
+                if total_header and total_header.isdigit()
+                else remote.content_length
+            )
+
+            bytes_written = 0
+            with (
+                open(temp_path, "wb") as fh,
+                tqdm(
+                    total=total_bytes,
+                    unit="B",
+                    unit_scale=True,
+                    unit_divisor=1024,
+                    desc=dest_path.name,
+                ) as progress,
+            ):
+                for chunk in resp.iter_content(chunk_size=CHUNK_SIZE):
+                    if not chunk:
+                        continue
+                    fh.write(chunk)
+                    bytes_written += len(chunk)
+                    progress.update(len(chunk))
+
+        if bytes_written <= 0:
+            raise RuntimeError(f"Le fichier téléchargé est vide : {dest_path.name}")
+        if total_bytes is not None and bytes_written != total_bytes:
+            raise RuntimeError(
+                f"Téléchargement incomplet pour {dest_path.name} : "
+                f"{bytes_written} octets reçus sur {total_bytes} attendus."
+            )
+\end{lstlisting}
+\textit{Explication :} les données reçues depuis le réseau sont écrites progressivement sur disque dans un fichier temporaire \code{.part} afin de ne jamais charger les 71,56 MiB en mémoire vive. Le fichier final n'est remplacé qu'après vérification exacte du nombre d'octets reçus.
+
+% ====================================================================
+% 5. ÉTAPE 2 — EXPLORATION DES DONNÉES
+% ====================================================================
+\section{Étape 2 — Exploration des données}
+
+Quatre scripts dédiés assurent le diagnostic initial des trois sources et de leur cohérence référentielle :
+\begin{itemize}
+  \item \code{scripts/01\_explore\_yellow\_taxi.py} : schéma PySpark, valeurs nulles en une passe, statistiques descriptives, période couverte et valeurs distinctes \code{PULocationID} / \code{DOLocationID}.
+  \item \code{scripts/02\_explore\_zone\_lookup.py} : inspection des colonnes, effectifs par borough, contrôle d'unicité et de continuité des identifiants (\code{1..265}).
+  \item \code{scripts/03\_explore\_zone\_shapefile.py} : lecture GeoPandas, vérification du CRS, des géométries invalides/nulles et de la clé \code{LocationID}.
+  \item \code{scripts/04\_check\_datasets\_consistency.py} : croisement diagnostique des identifiants entre trajets, Lookup et Shapefile.
+\end{itemize}
+
+\subsection{Statistiques réelles et cohérence croisée}
+\begin{itemize}
+  \item \textbf{Yellow Taxi :} \textbf{4 366 094 lignes} et \textbf{21 colonnes} (\code{260} valeurs distinctes sur \code{PULocationID} et \code{260} sur \code{DOLocationID}, aucun \code{NULL}).
+  \item \textbf{Taxi Zone Lookup :} \textbf{265 zones} sans trou ni doublon sur \code{LocationID} (Manhattan 69, Queens 69, Brooklyn 61, Bronx 43, Staten Island 20, EWR 1, Unknown 1, N/A 1).
+  \item \textbf{Taxi Zones Shapefile :} \textbf{263 géométries valides} (240 \code{Polygon}, 23 \code{MultiPolygon}), zéro géométrie nulle ou invalide, système projeté d'origine \textbf{\code{EPSG:2263}} (\textit{NAD83 / New York Long Island (ftUS)}).
+  \item \textbf{Cohérence entre sources :} \textbf{100 \%} des identifiants des trajets existent dans le Lookup. Seules 5 zones géographiques n'enregistrent aucun départ ni arrivée (\code{103, 104, 105} îles du port de NY, \code{110} Great Kills Park, \code{199} Rikers Island), tandis que les zones spéciales \code{264} (\textit{Unknown}) et \code{265} (\textit{Outside of NYC}) n'ont logiquement pas de polygone dans le Shapefile. L'intersection des trois datasets compte \textbf{258 zones communes actives}.
+\end{itemize}
+
+\subsection{Extrait réel — Lecture Parquet avec PySpark (\texttt{scripts/01\_explore\_yellow\_taxi.py})}
+\begin{lstlisting}[caption={Lecture du fichier Parquet brut et inspection du schéma sans chargement Pandas (\code{scripts/01\_explore\_yellow\_taxi.py}, lignes 77--98).}]
+    spark = create_spark_session()
+    try:
+        df = spark.read.parquet(*parquet_files)
+
+        print("\n--- 3. Schéma complet (printSchema) ---")
+        df.printSchema()
+
+        print("\n--- 4. Noms des colonnes ---")
+        print(df.columns)
+
+        print("\n--- 5. Aperçu des 10 premières lignes ---")
+        df.show(10, truncate=False)
+
+        total_rows = df.count()
+        print(f"\n--- 6. Nombre total de lignes : {total_rows:,} ---")
+        print(f"--- 7. Nombre de colonnes     : {len(df.columns)} ---")
+
+        print("\n--- 8. Types de données ---")
+        for col_name, dtype in df.dtypes:
+            print(f"  - {col_name:<25} : {dtype}")
+
+        compute_null_counts(df, total_rows)
+\end{lstlisting}
+\textit{Explication :} PySpark lit directement le fichier Parquet de façon paresseuse (\textit{lazy evaluation}) en mode \code{local[*]} avec \code{driver.memory=2g}, évitant toute conversion vers Pandas.
+
+\subsection{Anomalies identifiées lors de l'exploration et du diagnostic 3A}
+Un diagnostic approfondi en lecture seule (\code{docs/diagnostic\_anomalies\_etape\_3A.md}) a montré l'importance cruciale d'explorer avant de nettoyer :
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Principales anomalies quantifiées sur les 4 366 094 trajets bruts}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}}p{4.3cm} r r X}
+    \toprule
+    \rowcolor{Navy}
+    {\color{white}Anomalie} & {\color{white}Lignes} & {\color{white}\%} & {\color{white}Explication technique} \\
+    \midrule
+    Dates \code{pickup} hors oct. 2026 & 35 & 0,0008 \% & 1 anomalie d'horloge en \code{2009-01-01} (tarif 2026), 4 fins de sept. et 30 début nov. \\
+    \rowcolor{LightGray}
+    Durées = 0 s (\code{pickup == dropoff}) & 53 808 & 1,23 \% & 53 546 proviennent de \code{VendorID = 7} (100 \% de ses courses), avec distance et tarif valides. \\
+    Durées $>$ 3 h (10 800 s) & 912 & 0,02 \% & Compteur laissé ouvert (jusqu'à 6,84 jours). \\
+    \rowcolor{LightGray}
+    Distances = 0 mi & 153 865 & 3,52 \% & 151 563 ont un tarif positif (courses forfaitaires / attentes). \\
+    Distances $>$ 100 mi & 173 & 0,004 \% & Bugs d'odomètre/GPS (max 234 596,86 mi en 11 min). \\
+    \rowcolor{LightGray}
+    Montants \code{total\_amount < 0} & 16 426 & 0,38 \% & Exclusivement \code{VendorID = 2} (litiges \code{payment\_type=4}, cash, gratuit). \\
+    Valeurs nulles corrélées (5 champs) & 1 324 730 & 30,34 \% & Vraies courses e-hail / app (\code{payment\_type = 0}, \code{request\_source} renseigné). \\
+    \rowcolor{LightGray}
+    Zones spéciales 264 / 265 & 28 751 & 0,66 \% & \code{PU=264/265} : 6 410 lignes ; \code{DO=265} : 20 781 lignes (ex. JFK $\rightarrow$ hors NYC). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+Sans ce diagnostic, une suppression naïve des lignes contenant des \code{NULL} ou des durées nulles aurait détruit \textbf{plus de 31 \%} de la demande réelle de taxis à New York.
+
+% ====================================================================
+% 6. ÉTAPE 3 — NETTOYAGE ET PRÉPARATION
+% ====================================================================
+\section{Étape 3 — Nettoyage et préparation des données}
+
+Trois scripts séquentiels transforment les données brutes vers \code{data/processed/} sans jamais altérer \code{data/raw/}, avec écriture atomique (dossier temporaire \code{.tmp} puis renommage) :
+\begin{itemize}
+  \item \code{scripts/05\_clean\_yellow\_taxi.py} $\rightarrow$ \code{data/processed/yellow\_taxi\_clean.parquet} (134,74 MiB, 4 partitions).
+  \item \code{scripts/06\_prepare\_taxi\_zones.py} $\rightarrow$ \code{data/processed/taxi\_zones\_4326.geojson} (4,26 MiB, CRS \code{EPSG:4326}).
+  \item \code{scripts/07\_build\_hourly\_demand.py} $\rightarrow$ \code{data/processed/hourly\_demand.parquet} (1,82 MiB, 2 partitions).
+\end{itemize}
+
+\subsection{Règles métier appliquées}
+\begin{enumerate}
+  \item \textbf{Périmètre temporel strict sur la prise en charge :} conservation uniquement de \code{2026-10-01 00:00:00 <= tpep\_pickup\_datetime < 2026-11-01 00:00:00} (les 35 lignes hors octobre sont exclues). Les courses commencées le 31 octobre et terminées le 1\textsuperscript{er} novembre sont \textbf{conservées}.
+  \item \textbf{Préservation des valeurs originales et neutralisation analytique :} les montants négatifs (\code{16 426}), montants extrêmes ($> 500\text{ \$}$, \code{90}), distances nulles (\code{153 865}), distances extrêmes ($> 100\text{ mi}$, \code{173}), durées $\leq 0$ (\code{53 807}) et durées $> 3\text{ h}$ (\code{905}) sont \textbf{marqués par des drapeaux booléens} et neutralisés à \code{NULL} dans des colonnes dédiées (\code{total\_amount\_clean}, \code{trip\_distance\_clean}, \code{duration\_min\_clean}) sans supprimer les prises en charge.
+  \item \textbf{Séparation des zones spéciales 264 et 265 :} les trajets avec \code{PULocationID} 264 ou 265 (\code{6 409} lignes) restent présents dans \code{yellow\_taxi\_clean.parquet} mais sont exclus de la grille de demande géographique via \code{is\_valid\_nyc\_pu = FALSE}. Les \code{19 221} trajets ayant un départ NYC valide et \code{DOLocationID = 265} sont conservés.
+  \item \textbf{Reprojection géographique :} dans \code{06\_prepare\_taxi\_zones.py}, les 263 polygones sont reprojetés de \code{EPSG:2263} vers \code{EPSG:4326} (WGS84), enrichis avec \code{area\_km2} et centroïdes, tandis que les zones 264 et 265 sont préservées sans géométrie inventée (\code{geometry = None}).
+\end{enumerate}
+
+\subsection{Résultats chiffrés et audit de cohérence 3A vs 3B}
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Bilan quantitatif du nettoyage et de l'agrégation horaire}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}}X r}
+    \toprule
+    \rowcolor{Navy}
+    {\color{white}Indicateur vérifié} & {\color{white}Valeur exacte} \\
+    \midrule
+    Lignes brutes initiales (\code{yellow\_tripdata\_2026-10.parquet}) & 4 366 094 \\
+    \rowcolor{LightGray}
+    Lignes conservées (\code{yellow\_taxi\_clean.parquet}) & \textbf{4 366 059 (99,9992 \%)} \\
+    Lignes exclues (hors octobre 2026 : 5 avant, 30 après) & 35 (0,0008 \%) \\
+    \rowcolor{LightGray}
+    Pickups géographiques NYC valides (\code{is\_valid\_nyc\_pu = TRUE}) & \textbf{4 359 650} \\
+    Pickups en zones spéciales 264 / 265 (hors grille NYC) & 6 409 \\
+    \rowcolor{LightGray}
+    Zones géographiques dans \code{taxi\_zones\_4326.geojson} (valides / totales) & 263 / 265 \\
+    Heures couvertes en octobre 2026 & 744 h \\
+    \rowcolor{LightGray}
+    Lignes dans la grille \code{hourly\_demand.parquet} (263 $\times$ 744) & \textbf{195 672} \\
+    Créneaux à demande nulle (\code{pickup\_count = 0}) & 88 746 \\
+    \rowcolor{LightGray}
+    Concordance \code{SUM(pickup\_count)} vs pickups éligibles & \textbf{4 359 650 == 4 359 650} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Un audit complémentaire en lecture seule (\code{docs/audit\_step3B\_consistency.md}) a expliqué à l'unité près les écarts apparents entre 3A et 3B : le passage de \code{53 808} à \code{53 807} durées $\leq 0$ ($-1$ ligne) et de \code{912} à \code{905} durées $> 3\text{ h}$ ($-7$ lignes) provient exclusivement des 35 lignes hors octobre exclues.
+
+\subsection{Extraits réels — Nettoyage et grille horaire}
+\begin{lstlisting}[caption={Filtrage temporel et création des colonnes dérivées (\code{scripts/05\_clean\_yellow\_taxi.py}, lignes 129--164).}]
+        df_valid = df_raw.filter(
+            F.col("tpep_pickup_datetime").isNotNull()
+            & (F.col("tpep_pickup_datetime") >= F.lit(PERIOD_START))
+            & (F.col("tpep_pickup_datetime") < F.lit(PERIOD_END))
+            & F.col("PULocationID").isNotNull()
+            & F.col("DOLocationID").isNotNull()
+            & F.col("PULocationID").between(1, 265)
+            & F.col("DOLocationID").between(1, 265)
+            & (
+                F.col("tpep_dropoff_datetime").isNull()
+                | (F.col("tpep_dropoff_datetime") >= F.col("tpep_pickup_datetime"))
+            )
+        )
+
+        duration_sec_expr = (
+            F.unix_timestamp("tpep_dropoff_datetime")
+            - F.unix_timestamp("tpep_pickup_datetime")
+        )
+
+        df_enriched = (
+            df_valid.withColumn("pickup_date", F.to_date("tpep_pickup_datetime"))
+            .withColumn("pickup_hour", F.date_trunc("hour", "tpep_pickup_datetime"))
+            .withColumn("pickup_hour_of_day", F.hour("tpep_pickup_datetime"))
+            # Jour de semaine ISO : 1 = Lundi ... 7 = Dimanche
+            .withColumn(
+                "pickup_day_of_week",
+                ((F.dayofweek("tpep_pickup_datetime") + 5) % 7) + 1,
+            )
+            .withColumn("is_weekend", F.col("pickup_day_of_week") >= 6)
+            .withColumn("duration_sec_raw", duration_sec_expr)
+            # Flags sur les montants (valeurs originales conservées intactes)
+            .withColumn("is_negative_amount", F.col("total_amount") < 0)
+            .withColumn("is_extreme_amount", F.col("total_amount") > MAX_VALID_TOTAL_AMOUNT)
+\end{lstlisting}
+\textit{Explication :} Spark conserve les courses qui franchissent minuit le 31 octobre (aucune borne haute sur \code{dropoff}) et remplace \code{date\_format(..., 'u')} (rejeté par Spark 4) par une formule arithmétique native sur \code{dayofweek()}.
+
+\begin{lstlisting}[caption={Construction de la grille complète (263 zones $\times$ 744 h) avec zéros explicites (\code{scripts/07\_build\_hourly\_demand.py}, lignes 119--152).}]
+        df_hours = spark.sql(
+            f"""
+            SELECT explode(
+                sequence(
+                    TIMESTAMP '{PERIOD_START_HOUR}',
+                    TIMESTAMP '{PERIOD_END_HOUR}',
+                    INTERVAL 1 HOUR
+                )
+            ) AS pickup_hour
+            """
+        )
+
+        # Grille complète (zones géographiques × 744 heures) avec zéros explicites
+        df_grid = df_zones_spark.crossJoin(F.broadcast(df_hours))
+
+        df_hourly = (
+            df_grid.join(df_obs, on=["PULocationID", "pickup_hour"], how="left")
+            .fillna(
+                {
+                    "pickup_count": 0,
+                    "total_revenue_clean": 0.0,
+                    "ehail_trip_count": 0,
+                    "negative_amount_count": 0,
+                }
+            )
+            .withColumn("pickup_date", F.to_date("pickup_hour"))
+            .withColumn("year", F.year("pickup_hour"))
+            .withColumn("month", F.month("pickup_hour"))
+            .withColumn("day", F.dayofmonth("pickup_hour"))
+            .withColumn("hour", F.hour("pickup_hour"))
+            # Jour de semaine ISO : 1 = Lundi ... 7 = Dimanche
+            .withColumn("day_of_week", ((F.dayofweek("pickup_hour") + 5) % 7) + 1)
+            .withColumn("is_weekend", F.col("day_of_week") >= 6)
+            .orderBy("PULocationID", "pickup_hour")
+        )
+\end{lstlisting}
+\textit{Explication :} un produit cartésien léger entre les 263 zones et les 744 heures d'octobre garantit une série temporelle continue indispensable au calcul des lags en Machine Learning.
+
+% ====================================================================
+% 7. ÉTAPE 4 — ANALYSE AVEC RDD ET SPARK SQL
+% ====================================================================
+\section{Étape 4 — Analyse distribuée avec RDD et Spark SQL}
+
+L'étape 4 mobilise deux paradigmes d'Apache Spark sur les données nettoyées (\code{is\_valid\_nyc\_pu = TRUE}, soit \textbf{4 359 650 pickups}), exécutés séquentiellement :
+\begin{itemize}
+  \item \code{scripts/08\_rdd\_analysis.py} (durée totale : \textbf{120,46 s}) : utilise réellement \code{df\_proj.rdd}, \code{take()}, \code{filter()}, \code{count()}, \code{map()}, \code{reduceByKey()}, \code{sortBy()} et \code{sortByKey()}.
+  \item \code{scripts/09\_spark\_sql\_analysis.py} (temps cum. des 11 requêtes SQL : \textbf{53,56 s} ; durée script avec affichage formaté : \textbf{311,32 s}) : enregistre les vues temporaires \code{trips\_clean} et \code{hourly\_demand} et exécute de vraies requêtes SQL (\code{Q0} à \code{Q6b}).
+\end{itemize}
+
+\subsection{Différence entre RDD, DataFrames et Spark SQL}
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Comparaison pédagogique des trois API Spark mobilisées}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}}p{2.5cm} X X p{2.9cm}}
+    \toprule
+    \rowcolor{Navy}
+    {\color{white}API Spark} & {\color{white}Abstraction \& force} & {\color{white}Limites observées} & {\color{white}Usage dans le projet} \\
+    \midrule
+    RDD & Contrôle bas niveau sur des collections distribuées d'objets (\code{map}, \code{filter}, \code{reduceByKey}). & Plus lent en PySpark (sérialisation JVM $\leftrightarrow$ Python) ; pas d'optimiseur Catalyst. & Validation distribuée (\code{08}). \\
+    \rowcolor{LightGray}
+    DataFrames & Tables typées optimisées par Catalyst et Tungsten ; syntaxe fonctionnelle Python claire. & Moins flexible pour du code procédural arbitraire par objet. & Nettoyage, jointures, grille horaire, MLlib. \\
+    Spark SQL & Requêtes SQL déclaratives sur vues temporaires ; accessible aux analystes BI. & Mêmes performances que DataFrames (moteur Catalyst partagé). & Analyses métier Q0--Q6b (\code{09}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Extraits réels — Spark RDD et Spark SQL}
+\begin{lstlisting}[caption={Comptage distribué par Borough avec RDD (\code{scripts/08\_rdd\_analysis.py}, lignes 110--115).}]
+        borough_counts = (
+            nyc_trips_rdd.map(lambda row: (row["PU_Borough"], 1))
+            .reduceByKey(add)
+            .sortBy(lambda kv: kv[1], ascending=False)
+            .collect()  # Sûr : au plus 6 boroughs NYC
+        )
+\end{lstlisting}
+\textit{Explication :} \code{map()} transforme chaque trajet en paire \code{(Borough, 1)}, puis \code{reduceByKey(add)} effectue une pré-agrégation locale dans chaque partition avant le shuffle réseau, ce qui est nettement plus économe en mémoire que \code{groupByKey()}.
+
+\begin{lstlisting}[caption={Requête Spark SQL d'analyse par Borough sur colonnes nettoyées (\code{scripts/09\_spark\_sql\_analysis.py}, lignes 88--106).}]
+        q1_sql = """
+        SELECT
+            PU_Borough AS Borough,
+            COUNT(*) AS nb_pickups,
+            ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS part_pct,
+            COUNT(DISTINCT PULocationID) AS zones_actives,
+            COUNT(trip_distance_clean) AS nb_valides_distance,
+            ROUND(AVG(trip_distance_clean), 2) AS dist_moy_mi,
+            COUNT(duration_min_clean) AS nb_valides_duree,
+            ROUND(AVG(duration_min_clean), 2) AS duree_moy_min,
+            COUNT(total_amount_clean) AS nb_valides_montant,
+            SUM(CASE WHEN is_negative_amount THEN 1 ELSE 0 END) AS nb_montants_negatifs,
+            ROUND(AVG(total_amount_clean), 2) AS montant_moy_clean_usd,
+            ROUND(SUM(COALESCE(total_amount_clean, 0.0)), 2) AS revenu_positif_clean_usd
+        FROM trips_clean
+        WHERE is_valid_nyc_pu = TRUE
+        GROUP BY PU_Borough
+        ORDER BY nb_pickups DESC
+        """
+\end{lstlisting}
+\textit{Explication :} la requête isole les montants négatifs au lieu de les assimiler à des revenus, et distingue explicitement le nombre total de trajets (\code{COUNT(*)}) du nombre de valeurs valides pour chaque métrique nettoyée.
+
+\subsection{Principaux résultats analytiques}
+La concordance entre RDD, Spark SQL et \code{hourly\_demand.parquet} est \textbf{exacte à l'unité près} (\textbf{4 359 650 pickups} et mêmes totaux sur les 6 boroughs).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{fig_borough_demand.png}
+  \caption{Distribution des pickups par Borough : forte concentration sur Manhattan (87,71 \%).}
+  \label{fig:borough}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{fig_hourly_profile.png}
+  \caption{Profil horaire cumulé sur octobre 2026 : creux à 04h (36 551) et pic à 18h (307 005).}
+  \label{fig:hourly}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Top 10 des zones de départ et principaux corridors origine-destination (octobre 2026)}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}}r p{4.2cm} r X r}
+    \toprule
+    \rowcolor{Navy}
+    {\color{white}Rang} & {\color{white}Zone de pickup (ID)} & {\color{white}Pickups} & {\color{white}Top 5 corridors PU $\rightarrow$ DO (NYC)} & {\color{white}Trajets} \\
+    \midrule
+    1 & Upper East Side South (237) & 203 040 & 237 $\rightarrow$ 236 (UES South $\rightarrow$ North) & 29 766 \\
+    \rowcolor{LightGray}
+    2 & Upper East Side North (236) & 181 328 & 236 $\rightarrow$ 237 (UES North $\rightarrow$ South) & 25 542 \\
+    3 & Midtown Center (161) & 172 034 & 237 $\rightarrow$ 237 (intra-zone) & 19 584 \\
+    \rowcolor{LightGray}
+    4 & JFK Airport (132) & 152 277 & 236 $\rightarrow$ 236 (intra-zone) & 18 032 \\
+    5 & Lincoln Square East (142) & 135 645 & 161 $\rightarrow$ 237 (Midtown $\rightarrow$ UES S.) & 12 380 \\
+    \rowcolor{LightGray}
+    6 & Midtown East (162) & 128 046 & \multicolumn{2}{l}{\textit{Matrice inter-boroughs :}} \\
+    7 & East Village (79) & 122 100 & Manhattan $\rightarrow$ Manhattan & 80,10 \% \\
+    \rowcolor{LightGray}
+    8 & Penn Station / Madison Sq W. (186) & 121 572 & Queens $\rightarrow$ Manhattan & 4,89 \% \\
+    9 & LaGuardia Airport (138) & 116 479 & Manhattan $\rightarrow$ Brooklyn & 3,61 \% \\
+    \rowcolor{LightGray}
+    10 & Times Sq / Theatre District (230) & 115 949 & JFK (132) $\rightarrow$ 265 (hors NYC) & 6 520 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Enseignements clés complémentaires :} la demande moyenne journalière est plus élevée le \textbf{week-end} (\textbf{148 848} départs/jour, pic le samedi avec 158 682/j) que la \textbf{semaine} (\textbf{137 274}/j). Sur les métriques nettoyées, la distance moyenne s'établit à \textbf{3,64 mi} (médiane 2,04 mi), la durée moyenne à \textbf{18,87 min} (médiane 15,80 min) et le montant total moyen à \textbf{32,13 \$} (médiane 25,44 \$). Les \code{16 352} trajets NYC à montant négatif (-472,00 k\$ bruts) ont été ventilés séparément.
+
+\textit{Difficulté rencontrée et résolue :} sous Windows avec Spark 4.2.1, appeler \code{rdd.take(5)} directement sur une grande partition Parquet ($>1$ M lignes) provoquait un \code{Connection reset by peer} côté JVM lorsque le worker Python fermait son flux après 5 lignes. Ce problème a été corrigé dans \code{08\_rdd\_analysis.py} en bornant l'aperçu via \code{df\_proj.limit(20).rdd.take(5)}.
+
+% ====================================================================
+% 8. ÉTAPE 5 — MACHINE LEARNING AVEC SPARK MLLIB
+% ====================================================================
+\section{Étape 5 — Machine Learning avec Spark MLlib}
+
+\subsection{Problématique prédictive et périmètre des données}
+L'objectif est de prédire la variable cible \code{pickup\_count} (nombre de prises en charge) à la granularité \textbf{(une zone géographique, une heure)}, à un \textbf{horizon de 1 heure} selon une stratégie \textbf{\textit{rolling one-step-ahead}}. Toutes les \textbf{263 zones géographiques} sont conservées dans l'entraînement et l'évaluation principale (aucun filtrage a posteriori sur \code{is\_active\_zone}). Après le calcul de \code{lag\_168h} (7 premiers jours d'amorçage, du 1\textsuperscript{er} au 7 octobre), \textbf{576 heures complètes} sont exploitables, soit \textbf{151 488 lignes} ($263 \times 576$).
+
+\subsection{Ingénierie des variables (\textit{Feature Engineering} causal — 27 composantes)}
+\begin{itemize}
+  \item \textbf{Historique de la demande (strictement passé $< t$) :} \code{lag\_1h}, \code{lag\_2h}, \code{lag\_24h}, \code{lag\_168h} (même heure la semaine précédente), \code{rolling\_mean\_3h} (\code{[t-3, t-1]}) et \code{rolling\_mean\_24h} (\code{[t-24, t-1]}). Ces variables capturent l'inertie court terme et la saisonnalité journalière et hebdomadaire.
+  \item \textbf{Moyenne cumulative causale :} \code{zone\_cum\_mean}, calculée via \code{rowsBetween(unboundedPreceding, -1)} pour suivre le niveau de fond de chaque zone sans jamais inclure $t$ ni le futur.
+  \item \textbf{Temporalité cyclique :} \code{hour\_num}, \code{hour\_sin}, \code{hour\_cos} (pour exprimer que 23h est proche de 00h), \code{day\_of\_week} (\code{dow\_num}, \code{dow\_sin}, \code{dow\_cos}) et \code{is\_weekend}.
+  \item \textbf{Attributs de zone :} \code{area\_km2}, ainsi que \code{Borough} et \code{service\_zone} encodées via \code{StringIndexer} + \code{OneHotEncoder} ajustés \textbf{exclusivement sur le Train}.
+\end{itemize}
+Toutes les métriques contemporaines de l'heure $t$ (\code{avg\_distance\_clean}, \code{total\_revenue\_clean}, etc.) sont strictement exclues afin d'éviter toute fuite de données (\textit{data leakage}).
+
+\subsection{Découpage chronologique strict (70 \% / 15 \% / 15 \%)}
+Contrairement à un découpage aléatoire (\code{randomSplit}) qui mélangerait passé et futur, la série temporelle est coupée dans l'ordre chronologique strict :
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Séparation chronologique sur les 576 heures exploitables (263 zones)}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}}p{2.4cm} X r r r}
+    \toprule
+    \rowcolor{Navy}
+    {\color{white}Jeu} & {\color{white}Plage horaire} & {\color{white}Heures} & {\color{white}Lignes} & {\color{white}Rôle} \\
+    \midrule
+    Train (70,0 \%) & 08/10 00h $\rightarrow$ 24/10 18h & 403 & 105 989 & Apprendre les paramètres et encodeurs. \\
+    \rowcolor{LightGray}
+    Validation (14,9 \%) & 24/10 19h $\rightarrow$ 28/10 08h & 86 & 22 618 & Sélectionner le meilleur modèle MLlib. \\
+    Test (15,1 \%) & 28/10 09h $\rightarrow$ 31/10 23h & 87 & 22 881 & Mesurer la performance finale indépendante. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Correction causale : de \texttt{zone\_train\_mean} vers \texttt{zone\_cum\_mean}}
+Un audit final en lecture seule (\code{docs/audit\_step5\_final.md}) a détecté une fuite temporelle intra-train dans la première version : la variable \code{zone\_train\_mean} était calculée sur les 403 heures du Train puis réutilisée sur ces mêmes lignes (intégrant $y(t)$ et les heures futures du Train) et créait une dépendance externe hors du \code{PipelineModel}.
+
+\begin{infobox}{Correction appliquée et vérifiée mathématiquement}
+  \code{zone\_train\_mean} a été remplacée par \code{zone\_cum\_mean} utilisant \code{rowsBetween(Window.unboundedPreceding, -1)}, initialisée sur les 168 heures du 1\textsuperscript{er} au 7 octobre. Sur la zone 237 (Upper East Side South), le contrôle automatique a confirmé : \code{zone\_cum\_mean(08/10 00h) = 268,607143} puis, après $y(00\text{h})=89$, \code{zone\_cum\_mean(08/10 01h) = 267,544379} (exact à $10^{-9}$). Le modèle sauvegardé est désormais autonome et son rechargement via \code{PipelineModel.load()} reproduit les 22 881 prédictions Test avec \code{max\_diff = 0,000000}.
+\end{infobox}
+
+\subsection{Explication simple des métriques MAE, RMSE et \texorpdfstring{R\textsuperscript{2}}{R²}}
+\begin{itemize}
+  \item \textbf{MAE (Erreur Absolue Moyenne) :} écart moyen entre la demande réelle et la prédiction. Un MAE de \textbf{4,858} signifie qu'en moyenne le modèle se trompe d'environ \textbf{5 pickups par zone et par heure}.
+  \item \textbf{RMSE (Racine de l'Erreur Quadratique Moyenne) :} pénalise davantage les grosses erreurs (ex. un écart de 60 pickups à East Village la nuit d'Halloween pèse bien plus que 60 petits écarts de 1 pickup).
+  \item \textbf{R\textsuperscript{2} (Coefficient de détermination) :} mesure la part de variance expliquée ($1,0 =$ prédiction parfaite). Un R\textsuperscript{2} de \textbf{0,9593} signifie que le modèle explique \textbf{95,93 \%} des variations de demande.
+\end{itemize}
+
+\subsection{Modèles comparés et résultats finaux (après correction causale)}
+Les modèles comparés sont deux baselines naïves sans apprentissage (\code{lag\_24h}, \code{lag\_168h}), \textbf{RandomForestRegressor} (2 configurations) et \textbf{GBTRegressor} (2 configurations). Le modèle retenu exclusivement sur le plus faible RMSE de Validation est \textbf{\code{GBT\_iter50\_depth6\_lr0.08}} (temps d'entraînement : 75,52 s).
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Résultats finaux sur le jeu de Test indépendant (87 h, 263 zones, pipeline causal)}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}}X r r r r}
+    \toprule
+    \rowcolor{Navy}
+    {\color{white}Méthode} & {\color{white}RMSE Val} & {\color{white}MAE Test} & {\color{white}RMSE Test} & {\color{white}R\textsuperscript{2} Test} \\
+    \midrule
+    Baseline \code{lag\_24h} & 26,274 & 6,569 & 20,263 & 0,9111 \\
+    \rowcolor{LightGray}
+    Baseline \code{lag\_168h} & \textbf{10,015} & 5,173 & 14,497 & 0,9545 \\
+    Random Forest (\code{numTrees=40, maxDepth=10}) & 12,484 & 4,971 & 15,029 & 0,9511 \\
+    \rowcolor{OkBg}
+    \textbf{GBT (\code{maxIter=50, maxDepth=6, lr=0.08}) [RETENU]} & 11,296 & \textbf{4,858} & \textbf{13,704} & \textbf{0,9593} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Impact de la correction causale (avant $\rightarrow$ après sur le GBT retenu, 263 zones) :}
+\begin{itemize}
+  \item \textbf{Validation :} MAE \code{3,853} $\rightarrow$ \code{3,853} | RMSE \code{11,320} $\rightarrow$ \textbf{\code{11,296}} | R\textsuperscript{2} \code{0,9607} $\rightarrow$ \textbf{\code{0,9609}}.
+  \item \textbf{Test :} MAE \code{4,893} $\rightarrow$ \textbf{\code{4,858}} | RMSE \code{14,178} $\rightarrow$ \textbf{\code{13,704}} ($-0,474$) | R\textsuperscript{2} \code{0,9565} $\rightarrow$ \textbf{\code{0,9593}} ($+0,0028$).
+  \item \textbf{Complément sur les 258 zones actives (Test) :} GBT atteint MAE = \code{4,949}, RMSE = \code{13,836}, R\textsuperscript{2} = \code{0,9592}.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\textwidth]{fig_ml_comparison.png}
+  \caption{Comparaison Validation vs Test : \code{lag\_168h} domine en période régulière (Validation), tandis que GBT domine sur le Test incluant Halloween.}
+  \label{fig:mlcomp}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\textwidth]{fig_test_timeseries.png}
+  \caption{Comparaison horaire agrégée (demande réelle, prédiction GBT et baseline \code{lag\_168h}) sur la période de Test.}
+  \label{fig:ts}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig_feature_importance.png}
+  \caption{Importance relative des 10 premières variables dans le modèle \code{GBT\_iter50\_depth6\_lr0.08}.}
+  \label{fig:fi}
+\end{figure}
+
+\begin{warnbox}{Précision méthodologique importante sur \code{lag\_168h}}
+  La variable \code{lag\_168h} affiche une importance relative de \textbf{60,08 \%} dans le modèle GBT. Il s'agit de la \textbf{contribution relative de cette variable aux réductions d'erreur dans les arbres}, et \textbf{non} de la précision du modèle (la précision est mesurée par MAE, RMSE et R\textsuperscript{2}).
+\end{warnbox}
+
+\subsection{Extraits réels — Features causales et GBT}
+\begin{lstlisting}[caption={Calcul des lags et de la moyenne cumulative strictement passée (\code{scripts/10\_train\_demand\_mllib.py}, lignes 123--150).}]
+def build_causal_features(df_hourly: DataFrame) -> DataFrame:
+    """Construire les variables strictement causales (horizon 1h, aucune fuite)."""
+    w_zone = Window.partitionBy("PULocationID").orderBy("pickup_hour")
+
+    df_feat = (
+        df_hourly.withColumn("PULocationID_str", F.col("PULocationID").cast("string"))
+        # Lags strictement passés (aucune donnée >= t)
+        .withColumn("lag_1h", F.lag("pickup_count", 1).over(w_zone).cast("double"))
+        .withColumn("lag_2h", F.lag("pickup_count", 2).over(w_zone).cast("double"))
+        .withColumn("lag_24h", F.lag("pickup_count", 24).over(w_zone).cast("double"))
+        .withColumn("lag_168h", F.lag("pickup_count", 168).over(w_zone).cast("double"))
+        # Moyennes glissantes causales sur [t-3, t-1], [t-24, t-1] et moyenne
+        # cumulative strictement passée par zone (initialisée sur 01–07 oct.)
+        .withColumn(
+            "rolling_mean_3h",
+            F.avg("pickup_count").over(w_zone.rowsBetween(-3, -1)).cast("double"),
+        )
+        .withColumn(
+            "rolling_mean_24h",
+            F.avg("pickup_count").over(w_zone.rowsBetween(-24, -1)).cast("double"),
+        )
+        .withColumn(
+            "zone_cum_mean",
+            F.avg("pickup_count").over(
+                w_zone.rowsBetween(Window.unboundedPreceding, -1)
+            ).cast("double"),
+        )
+\end{lstlisting}
+\textit{Explication :} toutes les fenêtres se terminent à \code{-1} (l'heure précédant $t$), empêchant toute inclusion de la cible courante ou future.
+
+\begin{lstlisting}[caption={Déclaration de la grille limitée de modèles RF et GBT (\code{scripts/10\_train\_demand\_mllib.py}, lignes 408--429).}]
+            (
+                "RF_trees40_depth10",
+                RandomForestRegressor(
+                    featuresCol="features", labelCol="label",
+                    numTrees=40, maxDepth=10, subsamplingRate=0.8, seed=42,
+                ),
+            ),
+            (
+                "GBT_iter30_depth5_lr0.10",
+                GBTRegressor(
+                    featuresCol="features", labelCol="label",
+                    maxIter=30, maxDepth=5, stepSize=0.10, subsamplingRate=0.8, seed=42,
+                ),
+            ),
+            (
+                "GBT_iter50_depth6_lr0.08",
+                GBTRegressor(
+                    featuresCol="features", labelCol="label",
+                    maxIter=50, maxDepth=6, stepSize=0.08, subsamplingRate=0.8, seed=42,
+                ),
+            ),
+        ]
+\end{lstlisting}
+\textit{Explication :} la grille d'hyperparamètres reste volontairement compacte afin de s'exécuter rapidement sous 8 Go de RAM sans provoquer d'erreur mémoire.
+
+% ====================================================================
+% 9. ÉTAT D'AVANCEMENT GLOBAL
+% ====================================================================
+\section{État d'avancement global}
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Tableau synthétique de l'avancement réel du projet au 14 décembre 2026}
+  \begin{tabularx}{\textwidth}{>{\bfseries\color{Navy}}c X p{4.8cm}}
+    \toprule
+    \rowcolor{Navy}
+    {\color{white}Étape} & {\color{white}Description} & {\color{white}Statut réel} \\
+    \midrule
+    1 & Acquisition des données (NYC TLC) & \badgeok{Terminée} \\
+    \rowcolor{LightGray}
+    2 & Exploration des données (4 scripts + rapport) & \badgeok{Terminée} \\
+    3 & Nettoyage et préparation (Parquet, GeoJSON, grille horaire) & \badgeok{Terminée} \\
+    \rowcolor{LightGray}
+    4 & Analytique distribuée (RDD et Spark SQL) & \badgeok{Terminée} \\
+    5 & Machine Learning Spark MLlib & \badgeok{Terminée après correction causale} \\
+    \rowcolor{LightGray}
+    6 & Analyse de graphes (GraphX avec Scala) & \badgeplan{Non commencée} \\
+    7 & Simulation de flux (Structured Streaming) & \badgeplan{Non commencée} \\
+    \rowcolor{LightGray}
+    8 & Dashboard interactif (Streamlit) & \badgeplan{Non commencée} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ====================================================================
+% 10. LIMITES ACTUELLES ET AMÉLIORATIONS POSSIBLES
+% ====================================================================
+\section{Limites actuelles et améliorations possibles}
+
+Pour rester rigoureux sur le plan scientifique, plusieurs limites doivent être soulignées :
+\begin{itemize}
+  \item \textbf{Couverture temporelle d'un seul mois (octobre 2026) :} la diversité saisonnière est limitée (pas de période hivernale, estivale ni de vacances scolaires majeures). Les performances obtenues ne prouvent donc pas la généralisation du modèle sur toute l'année.
+  \item \textbf{Événements ponctuels :} le pic d'Halloween (31 octobre) augmente nettement le RMSE (17,71 vs 10,68 le 29 octobre). Une variable exogène (calendrier férié/événementiel, météo) pourrait réduire ces erreurs.
+  \item \textbf{Environnement local (8 Go de RAM) :} le projet fonctionne sur un seul poste Windows sans cluster multi-machines, ce qui impose des grilles MLlib bornées et une exécution séquentielle des scripts.
+  \item \textbf{Modules restants à développer :} \textbf{GraphX (Scala)}, \textbf{Structured Streaming} et le \textbf{dashboard Streamlit} ne sont pas encore implémentés.
+  \item \textbf{Décalage UTC PyArrow :} le champ \code{pickup\_hour} stocké en UTC dans Parquet est lu avec $-1\text{ h}$ par PyArrow par rapport à l'heure locale Spark (\code{UTC+1}) ; le futur dashboard devra reconstruire l'heure locale à partir de \code{pickup\_date} et \code{hour}.
+\end{itemize}
+
+\begin{infobox}{Amélioration prioritaire : ajout de plusieurs mois TLC}
+  Télécharger et intégrer 2 à 6 mois supplémentaires de données NYC TLC via \code{scripts/download\_data.py --month YYYY-MM} renforcerait significativement l'expérimentation MLlib (validation multi-saisons). Par ailleurs, \textbf{se concentrer uniquement sur New York City n'est pas un défaut} pour un projet Big Data : un seul mois représente déjà 4,37 millions de trajets, 263 zones et des flux complexes suffisamment riches pour illustrer l'ensemble des concepts du module (Parquet, RDD, SQL, MLlib, GraphX et Streaming).
+\end{infobox}
+
+% ====================================================================
+% 11. PROCHAINES ÉTAPES
+% ====================================================================
+\section{Prochaines étapes}
+
+Le plan de travail réaliste jusqu'à la soutenance finale s'organise en cinq chantiers séquentiels :
+\begin{enumerate}
+  \item \textbf{Étudier l'extension multi-mois :} évaluer l'ajout de quelques mois NYC TLC supplémentaires (sans saturer les 8 Go de RAM) pour tester la robustesse saisonnière du modèle GBT.
+  \item \textbf{Réaliser l'analyse GraphX avec Scala :} exporter sommets (\code{LocationID}) et arêtes orientées pondérées (\code{PU $\rightarrow$ DO, trip\_count}) depuis PySpark, puis exécuter un script Scala via \code{spark-shell} (\code{spark-graphx\_2.13-4.2.1.jar} déjà embarqué) pour calculer \code{PageRank}, degrés entrants/sortants et principaux corridors.
+  \item \textbf{Implémenter Structured Streaming :} découper quelques journées historiques en micro-batches horaires afin de simuler un flux d'arrivée avec \code{spark.readStream} (\code{maxFilesPerTrigger=1}) et agrégation par fenêtre temporelle.
+  \item \textbf{Construire le dashboard Streamlit :} connecter une interface fluide exclusivement aux fichiers légers de \code{data/processed/} (cartes choroplèthes \code{EPSG:4326}, profils horaires, métriques GraphX et comparaison Réel vs Prédit MLlib).
+  \item \textbf{Validation et soutenance finale :} exécuter les tests de bout en bout, mettre à jour \code{README.md} et \code{requirements.txt}, puis préparer la démonstration finale.
+\end{enumerate}
+
+% ====================================================================
+% 12. CONCLUSION
+% ====================================================================
+\section{Conclusion}
+
+À ce stade du module Big Data, le projet \textbf{Smart Mobility – Urban Taxi Demand Intelligence Platform} dispose d'une \textbf{chaîne de données complète, auditée et reproductible} allant de l'acquisition officielle jusqu'à la prédiction Machine Learning causale :
+\begin{itemize}
+  \item \textbf{Données brutes et préparées fiables :} 4 366 094 trajets acquis, 4 366 059 conservés (99,9992 \%), 4 359 650 pickups géographiques NYC agrégés sur 195 672 créneaux horaires et 263 polygones reprojetés en \code{EPSG:4326}.
+  \item \textbf{Analytique distribuée concordante :} les résultats RDD (\code{08\_rdd\_analysis.py}) et Spark SQL (\code{09\_spark\_sql\_analysis.py}) s'accordent à l'unité près avec \code{hourly\_demand.parquet}.
+  \item \textbf{Modélisation MLlib rigoureuse :} après élimination de la fuite intra-train sur la moyenne de zone (\code{zone\_cum\_mean}), le modèle autonome \textbf{\code{GBTRegressor}} atteint \textbf{MAE = 4,858}, \textbf{RMSE = 13,704} et \textbf{R\textsuperscript{2} = 0,9593} sur le jeu de Test indépendant, surpassant les baselines \code{lag\_24h}, \code{lag\_168h} et \code{RandomForestRegressor}.
+\end{itemize}
+Les prochaines itérations permettront de finaliser les briques complémentaires attendues (\textbf{GraphX}, \textbf{Structured Streaming} et \textbf{Streamlit}) afin d'aboutir à une plateforme Smart Mobility complète et démonstrative pour la soutenance finale.
+
+\end{document}
